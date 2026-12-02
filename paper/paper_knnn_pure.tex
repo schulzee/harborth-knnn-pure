@@ -1,0 +1,764 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[
+  hidelinks,
+  pdftitle={Pure-Algebraic and Exact-Rational Lower Bounds for Harborth's Conjecture on K_{n,n,n}},
+  pdfauthor={Thomas Schulze},
+  pdfcreator={LaTeX},
+  pdfproducer={pdfTeX}
+]{hyperref}
+
+\emergencystretch=3em
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\iocr}{iocr}
+\DeclareMathOperator{\crnum}{cr}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\clamp}{clamp}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Pbox}{\mathcal{P}}
+
+\title[Pure-Algebraic and Exact-Rational Bounds for $K_{n,n,n}$]{%
+  Pure-Algebraic and Exact-Rational Lower Bounds for Harborth's Conjecture\\
+  on $K_{n,n,n}$: Subdivided-$K_5$ Louvre, the $7/9$ Phantom-Marginal Barrier,\\
+  and the Goodman-Complement Theorem%
+}
+
+\author{Thomas Schulze}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+Harborth's conjecture asserts that the crossing number $\crnum(K_{l, m, n})$ of the complete tripartite graph equals the Zarankiewicz--Harborth value $H(l, m, n)$, which in the balanced case $K_{n, n, n}$ satisfies $A(n, n, n) = \frac{9}{16} n^4 + O(n^3)$. While topological flag algebras yield strong numerical lower bounds for $\crnum(K_{n, n, n})$ in good drawings, understanding what can be proved \emph{without} flag-algebra SDPs or SAT solvers---and in particular for the stronger \emph{independent odd crossing number} $\iocr(K_{n, n, n})$ over \emph{all} arbitrary drawings---requires pure topological-parity and analytic tools.
+
+We establish three main theorems, verified entirely by a standalone pure-Python standard-library script using $100\%$ exact integer and rational (\texttt{Fraction}) and $\F_2$ arithmetic (zero IEEE-754 floating-point arithmetic at runtime, zero SAT solvers, and zero internal flag algebras):
+\begin{enumerate}
+  \item \emph{Quadruple asymptotic lower bounds for $K_{n, n, n}$} (Theorem~\ref{thm:main-quad}):
+  \begin{enumerate}
+    \item[\textup{(1)}] For \emph{all arbitrary drawings}, assuming Theorem~2 of Schaefer and \v{S}tefankovi\v{c} (2026, \texttt{arXiv:2611.21516v1}) (zero Zarankiewicz, zero SAT, zero flag algebras):
+    $\liminf_{n \to \infty} \iocr(K_{n, n, n}) / A(n, n, n) > 387 / 500 = 0.774000$.
+    \item[\textup{(2)}] For good drawings plus ordinary Zarankiewicz's conjecture on $K_{n, 2n}$:\\
+    $\liminf_{n \to \infty} \crnum(K_{n, n, n}) / A(n, n, n) > 1549 / 2000 = 0.774500$.
+    \item[\textup{(3)}] For good drawings without Zarankiewicz, using the external flag-algebra $K_{n, n}$ bound $0.96936$ of Balogh, Layman, Lidick\'y, Pfender, Salazar, Spiro, and Volec (2026, \texttt{arXiv:2610.25204v1}, Theorem~4) via rectangular averaging:\\
+    $\liminf_{n \to \infty} \crnum(K_{n, n, n}) / A(n, n, n) > 151 / 200 = 0.755000$.
+    \item[\textup{(4)}] For good drawings without Zarankiewicz and with \emph{zero flag algebras at all}, using our self-contained general-$l$ polynomial-method bound at $c = 361 / 1000$:\\
+    $\liminf_{n \to \infty} \crnum(K_{n, n, n}) / A(n, n, n) > 1481 / 2000 = 0.740500$.
+  \end{enumerate}
+  \item \emph{Phantom-Marginal $7/9$ structural barrier and $3$-line Goodman-Complement triangle theorem} (Theorem~\ref{thm:main-phantom-gc}): we exhibit an explicit $2$-point marginal distribution $\nu_p$ proving that every single-side $\min(r_f r_g, p)$ triangle relaxation is capped at $7/9$ (for $\iocr$ and $+\text{Zar}$), $42601 / 56250$ (for Balogh), and $2805656039041 / 3781926000000$ (for zero-flag polynomial averaging), and we break this barrier pointwise via an exact $3$-part disjoint-cover + AM--GM corner-linearized Goodman-Complement theorem valid for all arbitrary asymmetric $6$-tuples of marginal excess means.
+  \item \emph{Exact $\F_2$ Wu--Tutte parity structure on $K_{3, 3, 1}$, $K_{3, 4, 1}$, and $K_{2, 2, 2}$} (Theorem~\ref{thm:main-f2}): across all $4{,}608$ single-odd-crossing states of $K_{3, 3, 1}$ with arbitrary double-crossing flags $r_{AB} \in \{0, 1\}^8$, we prove $d_{AB} \ge 2$ and non-star $\sum_{(I, J) \ne (I^*, J^*)} d_{AB}(I, J, c) \ge 4$ completely independent of double-crossing density; classify all $\binom{18}{3} = 816$ weight-$3$ patterns of $K_{3, 3, 1}$; prove all $108$ valid $c_{AB}(K_{3, 4}) = 2$ patterns force $d_{AB} \ge 4$ on $K_{3, 4, 1}$; and identify a $K_{2, 2, 2}$ coboundary double-crossing adversary that evades $K_{2, 2, 2}$ parity while $K_{3, 3, 1}$ forces $\liminf C_{d_{AB}} / (n^4 / 16) \ge 2/3$ at $p_1 = 1/4$.
+\end{enumerate}
+\end{abstract}
+
+\maketitle
+
+\noindent\textbf{Origin and review status.}
+This manuscript and its accompanying verification bundle were developed with AI assistance and independently checked by an automated referee; \emph{no human mathematician has refereed this manuscript yet}. All computational certificates are cleanly isolated from the pure-mathematics lemmas and are reproduced in full by a single pure-Python standard-library command (Section~\ref{sec:repro}).
+
+%=============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+%=============================================================================
+
+\subsection{Harborth's conjecture, crossing numbers, and prior work}
+For a finite simple graph $G$, the \emph{crossing number} $\crnum(G)$ is the minimum number of edge crossings over all drawings of $G$ in the plane (attained on \emph{good drawings}, in which adjacent edges do not cross and any two independent edges cross at most once). The \emph{independent odd crossing number} $\iocr(G)$ is the minimum, over \emph{all} generic drawings of $G$ in the plane (allowing adjacent crossings and arbitrary multiple crossings), of the number of unordered pairs of vertex-disjoint (independent) edges that cross an odd number of times~\cite{Tut70,PT00}. Always $\iocr(G) \le \crnum(G)$.
+
+For complete bipartite graphs $K_{m, n}$, Zarankiewicz's conjecture asserts $\crnum(K_{m, n}) = Z(m, n) := \lfloor m/2 \rfloor \lfloor (m-1)/2 \rfloor \lfloor n/2 \rfloor \lfloor (n-1)/2 \rfloor$, proved for $m \le 6$ by Kleitman~\cite{Kle70} and recently announced in the stronger $\iocr$ setting for all $m, n \ge 1$ by Schaefer and \v{S}tefankovi\v{c}~\cite[Theorem~2]{SS26}. Independently, Balogh, Layman, Lidick\'y, Pfender, Salazar, Spiro, and Volec~\cite[Theorem~4]{BLS26} proved via flag algebras the unconditional asymptotic lower bound $\liminf_{n \to \infty} \crnum(K_{n, n}) / Z(n, n) \ge 0.96936$ (which transfers immediately to $K_{n, 2n}$ by subgraph averaging; we emphasize that~\cite{BLS26} is an external flag-algebra result).
+
+For complete tripartite graphs $K_{l, m, n}$, Harborth~\cite{Har71} constructed $3$-ray straight-line drawings establishing $\crnum(K_{l, m, n}) \le H(l, m, n)$ and conjectured equality, where the asymptotic leading polynomial is
+\[
+  A(l, m, n) := Z(l, m) + Z(l, n) + Z(m, n) + z(l)\Bigl\lfloor \frac{mn}{2} \Bigr\rfloor + z(m)\Bigl\lfloor \frac{ln}{2} \Bigr\rfloor + z(n)\Bigl\lfloor \frac{lm}{2} \Bigr\rfloor
+\]
+with $z(k) := \lfloor k/2 \rfloor \lfloor (k-1)/2 \rfloor$. In the balanced case $l = m = n$,
+\[
+  H(n, n, n) = A(n, n, n) + O(n^2) = \frac{9}{16} n^4 + O(n^3).
+\]
+Gethner, Hogben, Lidick\'y, Pfender, Ruiz, and Young~\cite{GHLPRY17} initiated systematic asymptotic lower bounds for $\crnum(K_{n, n, n}) / A(n, n, n)$, establishing $2/3$ via $K_{2, 3, n}$ subgraph counting. Companion projects by the author address topological flag-algebra lower bounds for good drawings of $K_{n, n, n}$ (achieving $> 0.960969$ with Zarankiewicz and $> 0.945119$ unconditionally~\cite{HarborthKnnnFlag}) and unbalanced characteristic-$2$ tournament detectors for arbitrary $K_{l, m, N}$~\cite{HarborthConjd}.
+
+The present paper studies the complementary question: \emph{how high can we push asymptotic lower bounds for $\iocr(K_{n, n, n}) / A(n, n, n)$ and $\crnum(K_{n, n, n}) / A(n, n, n)$ using purely elementary topological-parity inequalities, continuous analytic kernels, and exact rational certification---with zero SAT solvers and zero internal flag-algebra machinery---and what exact structural obstructions govern the $7/9$ threshold?}
+
+\subsection{Main theorems}
+
+\begin{theorem}[Quadruple Exact-Rational Asymptotic Lower Bounds for $K_{n, n, n}$]
+\label{thm:main-quad}
+Let $A(n, n, n) = \frac{9}{16} n^4 + O(n^3)$ be Harborth's asymptotic benchmark. Using zero SAT solvers, zero internal flag algebras, and $100\%$ exact integer/rational certification (Section~\ref{sec:thm11}):
+\begin{enumerate}
+  \item[\textup{(1)}] \emph{Arbitrary drawings (modulo~\cite[Theorem~2]{SS26}, zero Zarankiewicz, zero flag algebras):}
+  \[
+    \liminf_{n \to \infty} \frac{\iocr(K_{n, n, n})}{A(n, n, n)} \;>\; \frac{387}{500} \;=\; 0.774000.
+  \]
+  \item[\textup{(2)}] \emph{Good drawings (assuming ordinary Zarankiewicz $\crnum(K_{n, 2n}) \ge Z(n, 2n) - o(n^4)$):}
+  \[
+    \liminf_{n \to \infty} \frac{\crnum(K_{n, n, n})}{A(n, n, n)} \;>\; \frac{1549}{2000} \;=\; 0.774500.
+  \]
+  \item[\textup{(3)}] \emph{Good drawings (zero Zarankiewicz, using the external flag-algebra bound $0.96936$ of Balogh et al.~\cite[Theorem~4]{BLS26} via Lemma~\ref{lem:bip-inputs}\textup{(b)}):}
+  \[
+    \liminf_{n \to \infty} \frac{\crnum(K_{n, n, n})}{A(n, n, n)} \;>\; \frac{151}{200} \;=\; 0.755000.
+  \]
+  \item[\textup{(4)}] \emph{Good drawings (zero Zarankiewicz, zero flag algebras at all, using the self-contained general-$l$ polynomial-method bound of Lemma~\ref{lem:bip-inputs}\textup{(c)} modulo~\cite[Lemma~3.1 and Corollary~3.1]{SS26}):}
+  \[
+    \liminf_{n \to \infty} \frac{\crnum(K_{n, n, n})}{A(n, n, n)} \;>\; \frac{1481}{2000} \;=\; 0.740500.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Phantom-Marginal $7/9$ Structural Barrier and $3$-Line Goodman-Complement Theorem]
+\label{thm:main-phantom-gc}
+Let $f, g, h$ be $\{0, 1\}$-valued functions on $\mathcal{A} \times \mathcal{B}$, $\mathcal{A} \times \mathcal{C}$, $\mathcal{B} \times \mathcal{C}$ with expectations $p_1, p_2, p_3 \in [0, 1]$, row/column marginals $(r_f, c_f, r_g, c_g, r_h, c_h)$, excess function $\phi(u) := (2u - 1)_+$, excess means $\mu_{rf} := \E[\phi(r_f)], \dots, \mu_{ch} := \E[\phi(c_h)]$, and average excess $\bar{\mu} := \frac{1}{6}(\mu_{rf} + \mu_{cf} + \mu_{rg} + \mu_{cg} + \mu_{rh} + \mu_{ch})$.
+\begin{enumerate}
+  \item[\textup{(1)}] \emph{Phantom-Marginal $7/9$ Structural Barrier:} For every $p \in [\frac{1}{4}, \frac{1}{2}]$, the $2$-point marginal distribution $\nu_p$ placing mass $2p$ at $(\frac{1}{2}, \frac{1}{2})$ and mass $1 - 2p$ at $(0, 0)$ satisfies $\E[x] = \E[y] = p$, $\E[\phi(x)] = \E[\phi(y)] = 0$, and $\E[\min(xy, p)] = \frac{p}{2}$, locking the single-side mixed-crossing relaxation $m_{\min} := 2 + 2p - 4\E[\min(xy, p)] \equiv 2$ identically. Consequently, every decoupled relaxation relying solely on $\E[fgh] \le \E[\min(r_f r_g, p)]$ (and cyclic permutations) is strictly capped across the four regimes of Theorem~\ref{thm:main-quad} at:
+  \begin{gather*}
+    \frac{7}{9} \;\;(\iocr\text{ and }{+}\text{Zar}), \qquad
+    \frac{42601}{56250} \approx 0.757351 \;\;(\text{Balogh}), \\
+    \frac{2805656039041}{3781926000000} \approx 0.741859 \;\;(\text{Zero-Flag}).
+  \end{gather*}
+  \item[\textup{(2)}] \emph{$3$-Line Goodman-Complement Triangle Theorem:} Setting $w_0(u) := (1 - 2u)_+$, $U_A := \E_I[w_0(r_f(I)) w_0(r_g(I))]$, $U_B := \E_J[w_0(c_f(J)) w_0(r_h(J))]$, $U_C := \E_K[w_0(c_g(K)) w_0(c_h(K))]$, and $S := U_A + U_B + U_C$, we have for every arbitrary asymmetric $6$-tuple of marginals:
+  \begin{align}
+    S &\le S_{\max} := \clamp_{[0, 3]}\!\bigl(3 - 2(p_1 + p_2 + p_3) + 3\bar{\mu}\bigr), \label{eq:S-max} \\
+    \E[\bar{f}\bar{g}\bar{h}] &\ge \E_I\!\bigl[w_0(r_f) w_0(r_g)((1 - r_f)(1 - r_g) - p_3)_+\bigr] \notag \\
+    &\quad + \E_J\!\bigl[w_0(c_f) w_0(r_h)((1 - c_f)(1 - r_h) - p_2)_+\bigr] \notag \\
+    &\quad + \E_K\!\bigl[w_0(c_g) w_0(c_h)((1 - c_g)(1 - c_h) - p_1)_+\bigr] - \Bigl(\frac{S_{\max}}{3} - \frac{S_{\max}^2}{27}\Bigr) S, \label{eq:gc-main}
+  \end{align}
+  where $\bar{f} := 1 - f, \bar{g} := 1 - g, \bar{h} := 1 - h$. Via the inclusion--exclusion identity $\E[fgh] = 1 - (p_1 + p_2 + p_3) + \E[r_f r_g + c_f r_h + c_g c_h] - \E[\bar{f}\bar{g}\bar{h}]$, inequality~\eqref{eq:gc-main} lifts the Phantom distribution at $p = 52/125$ from $m = 2$ to $m > 2.185622$ (and at $p = 5/12$ to $m > 2.185185$) while remaining exact on rank-$1$ clique distributions.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[$4{,}608$-State Double-Crossing-Invariant $\F_2$ $K_{3, 3, 1}$ Theorem, Weight-$3$ Classification, $K_{3, 4, 1}$ $d_{AB} \ge 4$, and $K_{2, 2, 2}$ Coboundary Adversary]
+\label{thm:main-f2}
+For any finite generic drawing $D$ of $K_{n, n, n}$ (arbitrary, not necessarily good), write $d_{AB}(I, J, c)$ for the number of odd-crossing independent edge pairs between $E(I, J)$ and $E(I \cup J, \{c\})$, and $d_{AB}(T_A, T_B, c)$ for the number of odd-crossing independent pairs between $E(T_A, T_B)$ and $E(T_A \cup T_B, \{c\})$.
+\begin{enumerate}
+  \item[\textup{(1)}] \emph{$4{,}608$-state double-crossing-invariant $K_{3, 3, 1}$ theorem:} On every drawing of $K_{3, 3, 1} = (T_A, T_B, \{c\})$ in which exactly one of the $9$ induced $K_{2, 2}$'s $(I^*, J^*) \subset T_A \times T_B$ has $f_{\mathrm{odd}}(I^*, J^*) = 1$, and for \emph{arbitrary} double-crossing flags $r_{AB} \in \{0, 1\}^8$ on the remaining $8$ pairs (all $9 \cdot 2 \cdot 2^8 = 4{,}608$ bipartite states),
+  \[
+    d_{AB}(T_A, T_B, c) \;\ge\; 2
+    \qquad\text{and}\qquad
+    \sum_{\substack{(I, J) \subset T_A \times T_B \\ (I, J) \ne (I^*, J^*)}} d_{AB}(I, J, c) \;\ge\; 4
+  \]
+  (exact minimum-weight histograms $\{2: 2016,\, 3: 2304,\, 4: 288\}$ and $\{4: 2304,\, 5: 2304\}$), completely independent of double-crossing density $\rho$.
+  \item[\textup{(2)}] \emph{Weight-$3$ classification in $K_{3, 3, 1}$:} Among all $\binom{18}{3} = 816$ weight-$3$ odd-crossing $AB \times AB$ patterns in $K_{3, 3, 1}$, \emph{exactly $6$} patterns admit $d_{AB} = 0$---namely the $6$ pairwise-crossing $3$-edge perfect matchings---while all $24 + 24$ rank-$1$ clique patterns ($1 \times 3$ and $3 \times 1$) force $d_{AB} \ge 1$ (exact histogram $\{1: 18,\, 3: 6\}$ in each orientation).
+  \item[\textup{(3)}] \emph{$K_{3, 4, 1}$ theorem:} On $K_{3, 4, 1}$, all $108$ parity-admissible weight-$2$ $AB \times AB$ crossing patterns force $\min d_{AB} = 4$ (values $0, 1, 2, 3$ are algebraically impossible).
+  \item[\textup{(4)}] \emph{$K_{2, 2, 2}$ coboundary adversary vs.\ $K_{3, 3, 1}$ density lift:} On the $8$ double-crossing states of $K_{2, 2, 2}$ with $f_{\mathrm{odd}} = g_{\mathrm{odd}} = h_{\mathrm{odd}} = 0$, $\min \iocr_{\mathrm{mix}} = 4 \cdot \one[r_{AB} \oplus r_{AC} \oplus r_{BC} = 1]$, so any coboundary assignment $r_{AB} = \alpha \oplus \beta$, $r_{AC} = \alpha \oplus \gamma$, $r_{BC} = \beta \oplus \gamma$ achieves zero $K_{2, 2, 2}$ parity surplus. By contrast, part~\textup{(1)} with $P_1 \ge (3 - 9 p_1)_+ / 2$ forces $C_{d_{AB}} \ge \frac{n^3(n - 1)}{9} P_1$, giving $\liminf_{n \to \infty} C_{d_{AB}} / (n^4 / 16) \ge 2/3$ at $p_1 = 1/4$ regardless of double crossings.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Honest scope relative to $7/9$ and the asymmetric $3$-graphon obstruction]
+\label{rem:below-7-9}
+Although Theorem~\ref{thm:main-phantom-gc}(2) strictly breaks the $7/9$ Phantom-Marginal barrier on the specified Phantom distributions $\nu_p$ ($p \in (\frac{1}{4}, \frac{1}{2})$, lifting $m$ from $2$ to $4268794/1953125 > 2.185622$ at $p = 52/125$ and to $59/27 > 2.185185$ at $p = 5/12$, while matching the single-side bound with equality on symmetric rank-$1$ cliques such as $c = 2/3$, $p = 4/9$, where both triangle bounds equal $8/27$), all four certified global thresholds in Theorem~\ref{thm:main-quad} remain strictly below $7/9 = 0.777777\dots$ (reaching $0.774000$ for $\iocr$ and $0.774500$ for $\crnum$ with Zarankiewicz). A key reason is that decoupling the three sides $(A, B, C)$ while stratifying only by the scalar $1$-dimensional average excess $\bar{\mu}$ cannot distinguish a uniform excess $\mu \equiv \bar{\mu}$ from an asymmetric mixed configuration such as TF-Clique support $S_A = S_B \approx 0.645$ on parts $A, B$ paired with Phantom support $S_C = 2p \approx 0.832$ on part $C$ (where $p \approx 0.416$, $c_g = c_h = 1/2$ has zero excess $\phi = 0$, and the $6$-marginal average is $\bar{\mu} \approx 0.125$). Candidate routes toward pushing a non-flag-algebra bound globally past $7/9$ include coupling the three part excesses directly (for example via $3$D $(\mu_A, \mu_B, \mu_C)$ stratification) or integrating the $K_{3, 3, 1}$ surplus of Theorem~\ref{thm:main-f2}(1) globally.
+\end{remark}
+
+%=============================================================================
+\section{Self-Contained Foundations}
+\label{sec:foundations}
+%=============================================================================
+
+\subsection{Finite-$n$ normalization and counting}
+Let $D$ be any generic drawing of $K_{n, n, n}$ ($n \ge 3$) with vertex parts $A, B, C$ of size $n$. Write $\iocr(D) = C_{\mathrm{bip}} + C_{\mathrm{mix}}$, where $C_{\mathrm{bip}}$ counts unordered pairs of vertex-disjoint odd-crossing edges lying in the \emph{same} bipartite subgraph ($AB \times AB$, $AC \times AC$, or $BC \times BC$) and $C_{\mathrm{mix}}$ counts unordered pairs of vertex-disjoint odd-crossing edges lying in \emph{two distinct} bipartite subgraphs ($AB \times AC$, $AB \times BC$, or $AC \times BC$).
+
+Write $\mathcal{A} := \binom{A}{2}$, $\mathcal{B} := \binom{B}{2}$, $\mathcal{C} := \binom{C}{2}$, each endowed with the uniform probability measure. Every induced $K_{2, 2} = (I, J) \in \mathcal{A} \times \mathcal{B}$ contains exactly $2$ independent edge pairs, so its odd-crossing count $\iocr_{AB}(I, J) \in \{0, 1, 2\}$ decomposes identically as
+\[
+  \iocr_{AB}(I, J) = f_{\mathrm{odd}}(I, J) + 2 r_{AB}(I, J),
+\]
+where $f_{\mathrm{odd}}(I, J) := \one[\iocr_{AB}(I, J) = 1]$ and $r_{AB}(I, J) := \one[\iocr_{AB}(I, J) = 2]$. Define $g_{\mathrm{odd}}, r_{AC}$ on $\mathcal{A} \times \mathcal{C}$ and $h_{\mathrm{odd}}, r_{BC}$ on $\mathcal{B} \times \mathcal{C}$ identically, and abbreviate $(f, g, h) := (f_{\mathrm{odd}}, g_{\mathrm{odd}}, h_{\mathrm{odd}})$. Define
+\[
+  p_1 := \E[f], \quad p_2 := \E[g], \quad p_3 := \E[h] \in [0, 1],
+  \qquad \rho := \E[r_{AB}] + \E[r_{AC}] + \E[r_{BC}] \ge 0,
+\]
+relabeling $(A, B, C)$ without loss of generality so that $0 \le p_1 \le p_2 \le p_3 \le 1$. (In any good drawing, $\iocr_{AB}(I, J) \le 1$, so $\rho = 0$ and $\iocr(D) = \crnum(D)$.) Set
+\[
+  b_{\iocr, n} := 4(p_1 + p_2 + p_3) + 8\rho,
+  \qquad
+  m_{\iocr, n} := 2\,\E_{I \in \mathcal{A},\, J \in \mathcal{B},\, K \in \mathcal{C}}\bigl[\iocr_{\mathrm{mix}}(I, J, K)\bigr],
+\]
+where $\iocr_{\mathrm{mix}}(I, J, K)$ is the number of odd-crossing mixed edge pairs in the induced $K_{2, 2, 2}$ on $I \cup J \cup K$.
+
+\begin{lemma}[Exact Asymptotic Counting and $O(n^{-1})$ Error]
+\label{lem:counting}
+For every generic drawing $D$ of $K_{n, n, n}$ ($n \ge 3$),
+\[
+  C_{\mathrm{bip}} = \frac{n^2(n - 1)^2}{16}\, b_{\iocr, n},
+  \qquad
+  C_{\mathrm{mix}} = \frac{n^3(n - 1)}{16}\, m_{\iocr, n},
+\]
+and uniformly over all drawings $D$,
+\begin{equation}\label{eq:iocr-over-A}
+  \frac{\iocr(D)}{A(n, n, n)} = \frac{b_{\iocr, n} + m_{\iocr, n}}{9} + O(n^{-1}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each independent $AB \times AB$ pair uniquely determines $(I, J) \in \mathcal{A} \times \mathcal{B}$, so summing $\iocr_{AB}(I, J)$ over $\mathcal{A} \times \mathcal{B}$ (and cyclically over $AC, BC$) gives $C_{\mathrm{bip}} = \binom{n}{2}^2 (p_1 + p_2 + p_3 + 2\rho) = \frac{n^2(n - 1)^2}{16}\, b_{\iocr, n}$. Each independent mixed pair (say between $E_{AB}$ and $E_{AC}$) uses $2$ vertices of $A$, $1$ vertex of $B$, and $1$ vertex of $C$, hence appears in exactly $(n - 1)^2$ induced copies of $K_{2, 2, 2} = (I, J, K)$. Summing $\iocr_{\mathrm{mix}}(I, J, K)$ over all $\binom{n}{2}^3$ triples gives $(n - 1)^2 C_{\mathrm{mix}} = \binom{n}{2}^3 \frac{m_{\iocr, n}}{2}$, whence $C_{\mathrm{mix}} = \frac{n^3(n - 1)}{16}\, m_{\iocr, n}$. Since $0 \le b_{\iocr, n} \le 24$, $0 \le m_{\iocr, n} \le 48$, and $A(n, n, n) = \frac{9}{16} n^4 + O(n^3)$, dividing $C_{\mathrm{bip}} + C_{\mathrm{mix}}$ by $A(n, n, n)$ yields~\eqref{eq:iocr-over-A} with a uniform $O(n^{-1})$ remainder.
+\end{proof}
+
+\subsection{Four-triangle $K_{2, 2, 2}$ parity and the Subdivided-$K_5$ Constant-$1$ Lemma}
+
+\begin{lemma}[$K_{2, 2, 2}$ Parity and Subdivided-$K_5$ Mod-$2$ Constant-$1$ Lemma --- All Arbitrary Drawings]
+\label{lem:subdiv-k5}
+Let $D$ be any generic drawing of $K_{n, n, n}$ ($n \ge 3$).
+\begin{enumerate}
+  \item[\textup{(a)}] On every induced $K_{2, 2, 2} = (I, J, K)$:
+  \begin{enumerate}
+    \item[\textup{(i)}] $\iocr_{\mathrm{mix}}(I, J, K) \equiv 0 \pmod 2$;
+    \item[\textup{(ii)}] if $\neg(f(I, J) = g(I, K) = h(J, K))$, then $\iocr_{\mathrm{mix}}(I, J, K) \ge 2$;
+    \item[\textup{(iii)}] if $f(I, J) = g(I, K) = h(J, K) = 0$ and $r_{AB}(I, J) \oplus r_{AC}(I, K) \oplus r_{BC}(J, K) = 1$, then $\iocr_{\mathrm{mix}}(I, J, K) \ge 4$.
+  \end{enumerate}
+  \item[\textup{(b)}] For every $(I, J) \in \mathcal{A} \times \mathcal{B}$ with $f(I, J) = 0$,
+  \begin{equation}\label{eq:const-1}
+    \E_{K \in \mathcal{C}}\bigl[\iocr_{\mathrm{mix}}(I, J, K)\bigr] \;\ge\; 1 - \frac{1}{n - 1},
+  \end{equation}
+  and symmetrically for $g(I, K) = 0$ and $h(J, K) = 0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part~\textup{(a)}.}
+Write $I = \{a_1, a_2\}$, $J = \{b_1, b_2\}$, $K = \{c_1, c_2\}$. The $6$ vertices of the octahedron $K_{2, 2, 2}$ partition into two vertex-disjoint triangles $(T_1, T_2)$ in exactly $4$ unordered ways:
+\begin{align*}
+  \Pi_1 &: \{a_1, b_1, c_1\} \sqcup \{a_2, b_2, c_2\}, &
+  \Pi_2 &: \{a_1, b_1, c_2\} \sqcup \{a_2, b_2, c_1\}, \\
+  \Pi_3 &: \{a_1, b_2, c_1\} \sqcup \{a_2, b_1, c_2\}, &
+  \Pi_4 &: \{a_1, b_2, c_2\} \sqcup \{a_2, b_1, c_1\}.
+\end{align*}
+Because $E(T_1)$ and $E(T_2)$ are vertex-disjoint $1$-cycles in the plane, their total crossing parity is $0 \pmod 2$ in every generic drawing (by the Jordan curve theorem / Wu--Tutte parity; cf.~\cite[Corollary~3.1]{SS26}). Each $\Pi_r$ contributes $3 \times 3 = 9$ independent edge pairs: $3$ bipartite pairs (one each in $AB, AC, BC$) and $6$ mixed pairs. Every mixed pair $(e, f)$ fixes two vertices of $T_1$ (from $e$) and two disjoint vertices of $T_2$ (from $f$), uniquely determining the remaining vertex of each triangle; hence the $4$ mixed sets $M_1, M_2, M_3, M_4$ ($|M_r| = 6$) form an exact \emph{partition} of all $24$ mixed pairs of $K_{2, 2, 2}$. Writing $x_0, x_1 \in \F_2$ for the two $AB$ pairs ($f = x_0 + x_1$ in $\F_2$), $y_0, y_1$ for the two $AC$ pairs ($g = y_0 + y_1$), $z_0, z_1$ for the two $BC$ pairs ($h = z_0 + z_1$), and $s_r := \sum_{(e, f) \in M_r} \iocr(e, f) \bmod 2$, the $4$ disjoint-triangle equations read:
+\[
+  x_0 + y_0 + z_0 = s_1, \quad
+  x_0 + y_1 + z_1 = s_2, \quad
+  x_1 + y_0 + z_1 = s_3, \quad
+  x_1 + y_1 + z_0 = s_4 \qquad (\text{in } \F_2).
+\]
+Summing all four equations cancels each bipartite variable twice and yields $\iocr_{\mathrm{mix}}(I, J, K) \equiv s_1 + s_2 + s_3 + s_4 = 0 \pmod 2$, proving~(i). If $g \ne h$, adding the first two equations gives $s_1 + s_2 = (y_0 + y_1) + (z_0 + z_1) = g + h = 1$, forcing $\iocr_{\mathrm{mix}} \ge 1$ and hence $\ge 2$ by~(i); by $S_3$ symmetry this proves~(ii). Finally, if $f = g = h = 0$, then $x_0 = x_1 = r_{AB}$, $y_0 = y_1 = r_{AC}$, $z_0 = z_1 = r_{BC}$, so $s_1 = s_2 = s_3 = s_4 = r_{AB} + r_{AC} + r_{BC}$ in $\F_2$; when this equals $1$, each of the $4$ disjoint sets $M_1, M_2, M_3, M_4$ contains at least one odd-crossing mixed pair, forcing $\iocr_{\mathrm{mix}} \ge 4$, proving~(iii).
+
+\smallskip\noindent\emph{Part~\textup{(b)}.}
+Fix $(I, J) \in \mathcal{A} \times \mathcal{B}$ with $f(I, J) = 0$. For $K = \{c_r, c_s\} \in \mathcal{C}$, write $\iocr^{AC, BC}(I, J, K)$ for the number of odd-crossing independent pairs between $E(I, K)$ and $E(J, K)$, so
+\[
+  \iocr_{\mathrm{mix}}(I, J, \{c_r, c_s\}) = \iocr^{AC, BC}(I, J, \{c_r, c_s\}) + d_{AB}(I, J, c_r) + d_{AB}(I, J, c_s).
+\]
+For any three distinct vertices $c_0, c_1, c_2 \in C$, consider the explicit $K_5$-subdivision $H \subset K_{2, 2, 3}(I, J, \{c_0, c_1, c_2\})$ with branch vertices $V_5 := \{a_1, a_2, b_1, b_2, c_2\}$: eight edges of $K_5$ are the single edges $E(I, J)$ and $E(I \cup J, \{c_2\})$, while the remaining two edges $a_1 a_2$ and $b_1 b_2$ are subdivided by the vertex-disjoint length-$2$ paths $P_A := (a_1 - c_0 - a_2)$ and $P_B := (b_1 - c_1 - b_2)$. The $15$ pairs of vertex-disjoint paths in $H$ expand to exactly $22$ independent edge pairs: the $2$ pairs of $E(I, J)^2$ (summing mod $2$ to $f(I, J)$), the $8$ pairs counted by $d_{AB}(I, J, c_2)$, and $4 + 4 + 4 = 12$ pairs in $E(I, \{c_0, c_1, c_2\}) \times E(J, \{c_0, c_1, c_2\})$ (namely $P_A \times E(J, c_2)$, $P_B \times E(I, c_2)$, and $P_A \times P_B$; zero $AC \times AC$ and zero $BC \times BC$ pairs). By the Hanani--Tutte parity theorem on $K_5$~\cite{Tut70}, the total odd-crossing parity of these $22$ pairs is $1 \pmod 2$ in every generic drawing:
+\[
+  f(I, J) + d_{AB}(I, J, c_2) + \sum_{\text{12 } AC \times BC\text{ pairs}} \iocr(e, f) \;\equiv\; 1 \pmod 2.
+\]
+Now set $C_{\mathrm{free}} := \{c \in C : d_{AB}(I, J, c) = 0\}$, $n_0 := |C \setminus C_{\mathrm{free}}|$, and $q := |C_{\mathrm{free}}| = n - n_0$. By part~\textup{(a)(i)}, every $\{c_r, c_s\} \subset C_{\mathrm{free}}$ has even $\iocr^{AC, BC}(I, J, \{c_r, c_s\}) \in \{0, 2, 4, 6, 8\}$. By the subdivided-$K_5$ congruence above (since $f(I, J) = 0$ and $d_{AB}(I, J, c_2) = 0$), for any three distinct $c_0, c_1, c_2 \in C_{\mathrm{free}}$, at least one of the three pairs $\{c_0, c_1\}, \{c_0, c_2\}, \{c_1, c_2\}$ has $\iocr^{AC, BC} \ge 2$. Thus the zero-crossing graph $G_0$ on $C_{\mathrm{free}}$ (edges with $\iocr^{AC, BC} = 0$) is triangle-free, so $|E(G_0)| \le \lfloor q^2 / 4 \rfloor$ by Mantel's theorem. Meanwhile each $c \in C \setminus C_{\mathrm{free}}$ contributes $d_{AB}(I, J, c) \ge 1$ to all $n - 1$ pairs $K \ni c$. Therefore
+\begin{align*}
+  \sum_{K \in \mathcal{C}} \iocr_{\mathrm{mix}}(I, J, K)
+  &\ge 2\Bigl(\binom{q}{2} - \Bigl\lfloor \frac{q^2}{4} \Bigr\rfloor\Bigr) + (n - 1) n_0 \\
+  &\ge \frac{q(q - 2)}{2} + (n - 1) n_0
+   = \frac{n(n - 2) + n_0^2}{2} \ge \frac{n(n - 2)}{2},
+\end{align*}
+using $2(\binom{q}{2} - \lfloor q^2/4 \rfloor) \ge q(q - 2)/2$ for every integer $q \ge 0$ (equality for even $q$, $+1/2$ for odd $q$). Dividing by $\binom{n}{2} = n(n - 1)/2$ yields~\eqref{eq:const-1}.
+\end{proof}
+
+\subsection{Pointwise local inequality, degree-excess bounds, and the continuous Louvre kernel}
+
+Define the six row and column marginals of $(f, g, h)$ on $(\mathcal{A}, \mathcal{B}, \mathcal{C})$:
+\begin{align*}
+  r_f(I) &:= \E_J[f(I, J)], & c_f(J) &:= \E_I[f(I, J)], & r_g(I) &:= \E_K[g(I, K)], \\
+  c_g(K) &:= \E_I[g(I, K)], & r_h(J) &:= \E_K[h(J, K)], & c_h(K) &:= \E_J[h(J, K)],
+\end{align*}
+all taking values in $[0, 1]$, and put $\phi(u) := (2u - 1)_+ \in [0, 1]$. Set $a_f := \phi(r_f)$, $a_g := \phi(r_g)$, $b_f := \phi(c_f)$, $b_h := \phi(r_h)$, $d_g := \phi(c_g)$, $d_h := \phi(c_h)$.
+
+\begin{lemma}[Pointwise Local Inequality, Degree-Excess Bounds, and Continuous Louvre Kernel]
+\label{lem:louvre-and-zc}
+For every generic drawing $D$ of $K_{n, n, n}$ ($n \ge 3$) with $0 \le p_1 \le p_2 \le p_3 \le 1$:
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{Master local inequality:}
+  \begin{multline}\label{eq:master-local}
+    m_{\iocr, n} \;\ge\; 2 + \frac{2}{3}(p_1 + p_2 + p_3)
+    + \frac{2}{3}\Bigl(\E\bigl[(1 - f)\max(a_g, b_h)\bigr] + \E\bigl[(1 - g)\max(a_f, d_h)\bigr] \\
+    + \E\bigl[(1 - h)\max(b_f, d_g)\bigr]\Bigr)
+    - 4\,\E[fgh] - \frac{2}{n - 1}.
+  \end{multline}
+  \item[\textup{(b)}] \emph{Degree-excess, Loomis--Whitney, and linear-excess bounds:}
+  \begin{equation}\label{eq:zc-bounds}
+  \begin{split}
+    m_{\iocr, n} \;\ge\; \max\Bigl(&
+      2 - \frac{1}{3}\sum_{i = 1}^3 \bigl(p_i^2 + (2 p_i - 1)_+^2\bigr),\;
+      2\bigl(1 + p_3 - 2\sqrt{p_1 p_2 p_3}\bigr), \\
+      &2\bigl(1 + (2 p_3 - 1)_+ - 2 p_1\bigr)
+    \Bigr) - \frac{2}{n - 1}.
+  \end{split}
+  \end{equation}
+  \item[\textup{(c)}] \emph{Continuous Louvre pointwise inequality:} For any parameters $\tau_0 \in [\frac{1}{2}, 1)$ and $M \in [0, 1]$, define $w_L(u) := (1 - u/\tau_0)_+ \in [0, 1]$, $g_M(u) := \min(\phi(u), M) \in [0, \phi(u)]$, and
+  \[
+    T(x, y) := (1 - y)\phi(x) - w_L(x)\bigl[\phi(x) + y(M - \phi(x))\bigr]
+    \qquad (x, y \in [0, 1]).
+  \]
+  Then for every $u, v \in [0, 1]$ and $f \in \{0, 1\}$,
+  \begin{equation}\label{eq:louvre-ptwise}
+    (1 - f)\max\bigl(\phi(u), \phi(v)\bigr) \;\ge\; T(u, f) + w_L(u)\, g_M(v).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part~\textup{(a)}.}
+Fix $(I, J) \in \mathcal{A} \times \mathcal{B}$. If $f(I, J) = 1$, then for every $K \in \mathcal{C}$ with $g(I, K) h(J, K) = 0$, Lemma~\ref{lem:subdiv-k5}(a)(ii) gives $\iocr_{\mathrm{mix}}(I, J, K) \ge 2$, so $\E_K[\iocr_{\mathrm{mix}}(I, J, K)] \ge 2\,\E_K[1 - g(I, K) h(J, K)]$. If $f(I, J) = 0$, then Lemma~\ref{lem:subdiv-k5}(a)(ii) gives $\iocr_{\mathrm{mix}}(I, J, K) \ge 2 g(I, K)$ and $\ge 2 h(J, K)$, while Lemma~\ref{lem:subdiv-k5}(b) gives $\E_K[\iocr_{\mathrm{mix}}(I, J, K)] \ge 1 - \frac{1}{n - 1}$; hence
+\[
+  \E_K[\iocr_{\mathrm{mix}}(I, J, K)]
+  \ge \max\bigl(1, 2 r_g(I), 2 r_h(J)\bigr) - \frac{1}{n - 1}
+  = 1 + \max\bigl(a_g(I), b_h(J)\bigr) - \frac{1}{n - 1}.
+\]
+Averaging over $(I, J) \in \mathcal{A} \times \mathcal{B}$ gives
+\begin{equation}\label{eq:one-orient}
+  \frac{m_{\iocr, n}}{2} \;\ge\; 1 + \E_{I, J}\bigl[(1 - f)\max(a_g, b_h) + f(1 - 2\E_K[gh])\bigr] - \frac{1}{n - 1}.
+\end{equation}
+Averaging~\eqref{eq:one-orient} across all three cyclic orientations and multiplying by $2$ yields~\eqref{eq:master-local}.
+
+\smallskip\noindent\emph{Part~\textup{(b)}.}
+\emph{Loomis--Whitney:} Dropping $(1 - h)\max(b_f, d_g) \ge 0$ in the $(B, C)$-orientation of~\eqref{eq:one-orient} gives $m_{\iocr, n} \ge 2(1 + p_3 - 2\E[fgh]) - \frac{2}{n - 1}$. Two applications of Cauchy--Schwarz give $\E[fgh] = \E_{I, J}[f\,\E_K[gh]] \le \E_{I, J}[f \sqrt{r_g r_h}] \le \sqrt{\E[f^2]\,\E[r_g]\,\E[r_h]} = \sqrt{p_1 p_2 p_3}$.
+
+\emph{Linear-excess:} Since $\E_K[gh] \le \min(r_g, r_h)$, we have $2\E_K[gh] - 1 \le 2\min(r_g, r_h) - 1 \le \min(a_g, b_h)$, whence using $f \ge 0$ and $\max(u, v) + \min(u, v) = u + v$:
+\begin{equation}\label{eq:lin-ex-step}
+  (1 - f)\max(a_g, b_h) + f(1 - 2\E_K[gh]) \;\ge\; \max(a_g, b_h) - f(a_g + b_h).
+\end{equation}
+Since $\max(a_g, b_h) - f(a_g + b_h) \ge b_h - 2f$ ($b_h \in [0, 1]$), taking expectation and applying Jensen ($\E[b_h] = \E[\phi(r_h)] \ge (2 p_3 - 1)_+$) yields $m_{\iocr, n} \ge 2(1 + (2p_3 - 1)_+ - 2p_1) - \frac{2}{n - 1}$.
+
+\emph{Degree-excess:} Substituting~\eqref{eq:lin-ex-step} into~\eqref{eq:one-orient} and summing all three orientations gives
+\begin{multline*}
+  \frac{3}{2} m_{\iocr, n} - 3 + \frac{3}{n - 1}
+  \ge \bigl(\E[\max(a_g, b_h)] + \E[\max(a_f, d_h)] + \E[\max(b_f, d_g)]\bigr) \\
+    - \bigl(\E[r_f a_g + r_g a_f] + \E[c_f b_h + r_h b_f] + \E[c_g d_h + c_h d_g]\bigr).
+\end{multline*}
+Since $u \mapsto u$ and $u \mapsto \phi(u)$ are nondecreasing, $(u - v)(\phi(u) - \phi(v)) \ge 0$ gives $-\E[r_f a_g + r_g a_f] \ge -\E[r_f a_f + r_g a_g]$ (and cyclically). For independent $X, Y \in [0, 1]$ with CDFs $F_X, F_Y$, AM--GM gives $1 - F_X(t) F_Y(t) \ge \frac{1}{2}(1 - F_X(t)^2) + \frac{1}{2}(1 - F_Y(t)^2)$ for all $t \in [0, 1]$; integrating over $t \in [0, 1]$ gives $\E[\max(X, Y)] \ge \frac{1}{2}\E[\max(X, X')] + \frac{1}{2}\E[\max(Y, Y')]$ ($X', Y'$ independent copies). Thus the three bipartite graphs decouple: $\frac{3}{2} m_{\iocr, n} - 3 + \frac{3}{n - 1} \ge \Psi(f) + \Psi(g) + \Psi(h)$ with $\Psi(F) := \Phi_{\mathrm{1D}}(r) + \Phi_{\mathrm{1D}}(c)$ and $\Phi_{\mathrm{1D}}(r) := \frac{1}{2}\E[\max(a, a')] - \E[r a]$. Using $u \phi(u) = \frac{\phi(u) + \phi(u)^2}{2}$, $\max(a, a') = \frac{a + a' + |a - a'|}{2}$, and $|a - a'| \ge (a - a')^2$ (as $|a - a'| \in [0, 1]$),
+\[
+  \Phi_{\mathrm{1D}}(r)
+  = \frac{1}{4}\E[|a - a'|] - \frac{1}{2}\E[a^2]
+  \ge \frac{1}{4}\E[(a - a')^2] - \frac{1}{2}\E[a^2]
+  = -\frac{1}{2}(\E[a])^2,
+\]
+so $\Psi(F) \ge -\frac{1}{2}(\mu_a^2 + \mu_b^2)$. To show $\mu_a^2 + \mu_b^2 \le p^2 + (2p - 1)_+^2$ for any $F : \mathcal{X} \times \mathcal{Y} \to \{0, 1\}$ of mean $p$, set $A_+ := \{x : r(x) > \frac{1}{2}\}$ ($u := \Prob[A_+]$), $B_+ := \{y : c(y) > \frac{1}{2}\}$ ($v := \Prob[B_+]$), $s_1 := \E[\one_{A_+} F]$, $s_2 := \E[\one_{B_+} F]$. Then $\mu_a = 2s_1 - u \in [0, p]$, $u \in [\mu_a, U]$ ($U := \min(1, 2p - \mu_a)$), $v \in [\mu_b, V]$ ($V := \min(1, 2p - \mu_b)$), and inclusion--exclusion with $\E[\one_{A_+ \times B_+} F] \le uv$ yields $\mu_a + \mu_b \le 2p - (u + v - 2uv)$. The bilinear function $u + v - 2uv$ attains its minimum on $[\mu_a, U] \times [\mu_b, V]$ at one of its four corners:
+\begin{itemize}
+  \item $(\mu_a, \mu_b)$: $(1 - \mu_a)(1 - \mu_b) \ge 1 - p$. Setting $x = 1 - \mu_a, y = 1 - \mu_b \in [1 - p, 1]$, $c = xy \ge 1 - p$, $s = x + y \in [2\sqrt{c}, 1 + c]$, convexity of $(1 - x)^2 + (1 - y)^2 = s^2 - 2s + 2 - 2c$ in $s$ maximizes at $s = 1 + c$ (giving $(1 - c)^2 \le p^2$) or $s = 2\sqrt{c}$ (giving $2(1 - \sqrt{c})^2 \le 2(1 - \sqrt{1 - p})^2 \le p^2 + (2p - 1)_+^2$: for $p \le \frac{1}{2}$, $\sqrt{2}(1 - \sqrt{1 - p}) = \frac{\sqrt{2}\,p}{1 + \sqrt{1 - p}} \le \frac{\sqrt{2}\,p}{1 + 1/\sqrt{2}} < p$; for $p \in [\frac{1}{2}, 1]$, $t = \sqrt{1 - p} \in [0, 1/\sqrt{2}]$ gives $p^2 + (2p - 1)^2 - 2(1 - t)^2 = t(5t^3 - 8t + 4) \ge 0$, since its derivative $15t^2 - 8$ vanishes at $t_* = \sqrt{8/15} > 1/\sqrt{2}$, so $5t^3 - 8t + 4$ decreases on $[0, 1/\sqrt{2}]$ to $4 - \frac{11}{2\sqrt{2}} > 0$).
+  \item $(\mu_a, V)$ (and symmetrically $(U, \mu_b)$): if $V = 1$, then $\mu_b \le 2p - 1$ and $\mu_a \le p$; if $V = 2p - \mu_b < 1$, then $2\mu_a(1 - V) \le 0 \implies \mu_a = 0$, giving $\mu_b^2 \le p^2$.
+  \item $(U, V)$: trivial for $p = 0$ and immediate if $U = 1$ or $V = 1$; else $(2p - \mu_a)(2p - \mu_b) \ge p$, and convexity in $s = (2p - \mu_a) + (2p - \mu_b)$ maximizes at the boundary (giving $\le p^2 + (2p - 1)_+^2$) or diagonal $2((2p - \sqrt{p})_+)^2 \le p^2 + (2p - 1)_+^2$ (zero on $[0, \frac{1}{4}]$; on $[\frac{1}{4}, \frac{1}{2}]$ with $t = \sqrt{p} \in [\frac{1}{2}, 1/\sqrt{2}]$, $p^2 - 2(2p - \sqrt{p})^2 = t^2(-7t^2 + 8t - 2) \ge 0$ since the concave quadratic $-7t^2 + 8t - 2$ is $\frac{1}{4} > 0$ at $t = \frac{1}{2}$ and $4\sqrt{2} - \frac{11}{2} > 0$ at $t = 1/\sqrt{2}$; on $[\frac{1}{2}, 1]$, $p^2 + (2p - 1)^2 - 2(2p - \sqrt{p})^2 = (1 - \sqrt{p})^3(1 + 3\sqrt{p}) \ge 0$).
+\end{itemize}
+Combining yields $m_{\iocr, n} \ge 2 - \frac{1}{3}\sum_{i=1}^3(p_i^2 + (2p_i - 1)_+^2) - \frac{2}{n - 1}$.
+
+\smallskip\noindent\emph{Part~\textup{(c)}.}
+Check both Boolean cases of $f \in \{0, 1\}$:
+\begin{itemize}
+  \item If $f = 0$: the right-hand side of~\eqref{eq:louvre-ptwise} equals $(1 - w_L(u))\phi(u) + w_L(u) g_M(v)$, which is a convex combination of $\phi(u)$ and $g_M(v) \le \phi(v)$ (as $w_L(u) \in [0, 1]$), hence at most $\max(\phi(u), \phi(v))$.
+  \item If $f = 1$: the left-hand side of~\eqref{eq:louvre-ptwise} is $0$, while the right-hand side equals $w_L(u)(g_M(v) - M) \le 0$ because $w_L(u) \ge 0$ and $g_M(v) \le M$. \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Bipartite and tripartite subgraph inputs across the four regimes}
+
+\begin{lemma}[$\iocr$ Master Bounds from {\cite[Theorem~2]{SS26}}]
+\label{lem:iocr-master}
+Assuming~\cite[Theorem~2]{SS26} ($\iocr(K_{n, 2n}) = Z(n, 2n) = \frac{1}{4} n^4 + O(n^3)$), every generic drawing $D$ of $K_{n, n, n}$ satisfies $2 b_{\iocr, n} + m_{\iocr, n} \ge 12 - O(n^{-1})$ and hence
+\begin{equation}\label{eq:iocr-master}
+  b_{\iocr, n} + m_{\iocr, n} \;\ge\; \max\!\left(4(p_1 + p_2 + p_3) + m_{\iocr, n},\; 6 + \frac{1}{2} m_{\iocr, n}\right) - O(n^{-1}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Each of the three spanning complete bipartite subgraphs $K_{A, B \cup C}, K_{B, A \cup C}, K_{C, A \cup B} \cong K_{n, 2n}$ has $\iocr \ge Z(n, 2n) = \frac{1}{4} n^4 - O(n^3)$. Summing over all three counts every bipartite odd-crossing pair twice and every mixed odd-crossing pair once: $2 C_{\mathrm{bip}} + C_{\mathrm{mix}} \ge \frac{3}{4} n^4 - O(n^3) = \frac{12}{16} n^4 - O(n^3)$. Dividing by $n^4 / 16$ via Lemma~\ref{lem:counting} gives $2 b_{\iocr, n} + m_{\iocr, n} \ge 12 - O(n^{-1})$, whence $b_{\iocr, n} + m_{\iocr, n} \ge 6 + \frac{1}{2} m_{\iocr, n} - O(n^{-1})$; meanwhile $\rho \ge 0$ gives $b_{\iocr, n} \ge 4(p_1 + p_2 + p_3)$, proving~\eqref{eq:iocr-master}.
+\end{proof}
+
+\begin{lemma}[Good-Drawing Density Inequalities for Regimes \textup{(2)--(4)}]
+\label{lem:bip-inputs}
+For every good drawing $D$ of $K_{n, n, n}$ (where $\rho = 0$ and $b_n = 4(p_1 + p_2 + p_3)$), a linear inequality $A_1 b_n + A_2 m_n \ge R - o(1)$ with $A_1 > A_2 > 0$ holds in each of the following three regimes (giving $b_n + m_n \ge \max(b_n + m_n,\, (R - (A_1 - A_2) b_n)/A_2) - o(1)$, with explicit $O(n^{-1})$ error in~\textup{(c)}):
+\begin{enumerate}
+  \item[\textup{(a)}] \emph{Ordinary Zarankiewicz ($\crnum(K_{n, 2n}) \ge Z(n, 2n) - o(n^4)$):} $(A_1, A_2, R) = (2, 1, 12)$.
+  \item[\textup{(b)}] \emph{Balogh, Layman, Lidick\'y, Pfender, Salazar, Spiro, and Volec~\cite[Theorem~4]{BLS26} (external flag-algebra bound $\liminf_{n \to \infty} \crnum(K_{n, n}) / Z(n, n) \ge \frac{96936}{100000}$):} $(A_1, A_2, R) = (2, 1, 12 \cdot \frac{96936}{100000})$.
+  \item[\textup{(c)}] \emph{Zero-flag-algebra general-$l$ polynomial-method averaging (modulo~\cite[Lemma~3.1 and Corollary~3.1]{SS26}):} for every rational $c \in (0, 1)$ (in particular $c = 361/1000$),
+  \begin{equation}\label{eq:thm22-avg}
+    (1 + 2 c^2)\, b_n + (2 c + c^2)\, m_n \;\ge\; 3(1 + 2c - c^2)^2 - O(n^{-1}).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~\textup{(a)} follows by summing $\crnum(K_{n, 2n}) \ge Z(n, 2n) - o(n^4) = \frac{1}{4} n^4 - o(n^4)$ across the three spanning $K_{n, 2n}$ subgraphs and dividing by $n^4 / 16$ via Lemma~\ref{lem:counting}, yielding $2 b_n + m_n \ge 12 - o(1)$. For part~\textup{(b)}, sampling a uniformly random induced $K_{n, n}$ inside any good drawing of $K_{n, 2n}$ preserves each crossing pair with probability $\binom{n}{2} / \binom{2n}{2}$, giving
+\[
+  \crnum(K_{n, 2n}) \ge \frac{\binom{2n}{2}}{\binom{n}{2}}\,\crnum(K_{n, n})
+  = 4\bigl(1 + O(n^{-1})\bigr)\crnum(K_{n, n})
+  \ge \frac{96936}{100000}\, Z(n, 2n) - o(n^4)
+\]
+by~\cite[Theorem~4]{BLS26} (since $Z(n, 2n) = 4 Z(n, n) + O(n^3)$); summing over the three spanning $K_{n, 2n}$ subgraphs yields $2 b_n + m_n \ge 12 \cdot \frac{96936}{100000} - o(1)$. For part~\textup{(c)}, we give a complete self-contained proof in three steps.
+
+\smallskip\noindent\emph{Step 1 (General transitive unbalanced local detector).}
+Let $K$ be any field, $N \ge 3$, $w_1, \dots, w_N \in K$ pairwise distinct with $\lambda_p := \prod_{r \ne p}(w_p - w_r)^{-1}$, and $e_1, e_2 \ge 0$ with $e_1 + e_2 = N - 3$. We claim the transitive bilinear form $\mathcal{B}(f, g) := \sum_{1 \le p < q \le N} \lambda_p \lambda_q (w_p - w_q) f(w_p, w_q) g(w_q, w_p)$ is non-degenerate on $\Pbox_{e_1, e_2} = \operatorname{span}\{X^i Y^j : 0 \le i \le e_1, 0 \le j \le e_2\}$. Indeed, if $\mathcal{B}(f, g) = 0$ for all $g \in \Pbox_{e_1, e_2}$, put $F_j(q) := \sum_{p = 1}^{q - 1} \lambda_p w_p^j (w_p - w_q) f(w_p, w_q)$ ($0 \le j \le e_2$); then $\sum_{q = 1}^N \lambda_q w_q^i F_j(q) = 0$ for $0 \le i \le e_1$. By Lagrange vanishing ($\sum_{q=1}^N \lambda_q Q(w_q) = 0$ for $\deg Q \le N - 2$), the $(e_2 + 2)$-dimensional kernel of the full-rank Vandermonde matrix $(\lambda_q w_q^i)_{0 \le i \le e_1}$ consists precisely of evaluation vectors of polynomials of degree $\le e_2 + 1$. Thus $F_j(q) = R_j(w_q)$ for unique $R_j \in K[Y]_{\le e_2 + 1}$. For any $P \in K[X]_{\le e_2}$, put $R_P(Y) := \sum c_j R_j(Y)$; since $\deg_X(P(X)(X - w_q) f(X, w_q)) \le N - 2$, Lagrange vanishing reverses the sum:
+\[
+  R_P(w_q) = \sum_{p = 1}^{q - 1} \lambda_p P(w_p)(w_p - w_q) f(w_p, w_q)
+           = -\sum_{p = q + 1}^N \lambda_p P(w_p)(w_p - w_q) f(w_p, w_q).
+\]
+For each $a \in \{0, \dots, e_2\}$ ($b := e_2 - a$), $P_{a, b}(X) := \prod_{r = 1}^a(X - w_r)\prod_{s = N - b + 1}^N(X - w_s)$ forces $R_{P_{a, b}}(w_q) = 0$ for all $q \in \{1, \dots, a + 1\} \sqcup \{N - b, \dots, N\}$ ($e_2 + 2 > \deg R_{P_{a, b}}$ roots), so $R_{P_{a, b}} \equiv 0$. Because $\{P_{a, e_2 - a}\}_{a=0}^{e_2}$ is a triangular basis of $K[X]_{\le e_2}$, all $R_j \equiv 0$. Inductively on $m = 1, \dots, e_1 + 1$, for every $q \in \{m + 1, \dots, m + e_2 + 1\}$ the Vandermonde system $\sum_{p = m}^{q - 1} w_p^j \lambda_p(w_p - w_q) f(w_p, w_q) = 0$ ($0 \le j \le e_2$) forces $f(w_m, w_q) = 0$, giving $e_2 + 1$ roots of $f(w_m, Y)$ and hence $f(w_m, Y) \equiv 0$, so $f \equiv 0$.
+
+\smallskip\noindent\emph{Step 2 (Self-contained single-grid lower bound $\crnum(K_{l, m, n}) \ge \dim S(l, m, n)$ for good drawings).}
+Let $K_{l, m, n}$ have vertex parts $A, B, C$ of sizes $l, m, n \ge 1$ with $M := m + l \ge 3$ and $N := n + l \ge 3$. Put $B^+ := B \sqcup A$ ($|B^+| = M$) and $C^+ := C \sqcup A$ ($|C^+| = N$), and identify the edge set $E := E(K_{l, m, n}) = (B \times C) \sqcup (A \times C) \sqcup (B \times A)$ with the non-phantom cells $(B^+ \times C^+) \setminus (A \times A)$ of the $M \times N$ grid; the $l^2$ cells $(a, a') \in A \times A$ are \emph{phantom cells} ($l$ diagonal cells $(a, a)$ and $l(l - 1)$ off-diagonal cells $(a, a')$ with $a \ne a'$). Work over the characteristic-$2$ rational function field $\mathbb{K} := \F_2(\{U_j\}_{j \in B}, \{s_a\}_{a \in A}, \{W_c\}_{c \in C}, \{t_a\}_{a \in A})$ in $M + N$ independent indeterminates, setting $x_j := U_j$ ($j \in B$), $x_a := s_a$ ($a \in A$), $w_c := W_c$ ($c \in C$), $w_a := t_a$ ($a \in A$), with Lagrange weights $\lambda_p^{(B^+)}$ and $\lambda_q^{(C^+)}$.
+
+Partition $A = A_1 \sqcup A_2$ with $|A_1| = l_1 := \lfloor l/2 \rfloor$ and $|A_2| = l_2 := \lceil l/2 \rceil$, and set $d_x := \lceil (M - 3)/2 \rceil$, $d_y := \lfloor (M - 3)/2 \rfloor$, $d_u := \lceil (N - 3)/2 \rceil$, $d_v := \lfloor (N - 3)/2 \rfloor$. Inside the $Z(M, N)$-dimensional box $\mathcal{P} := \operatorname{span}_{\mathbb{K}}\{x^i u^j y^{i'} v^{j'} : 0 \le i \le d_x,\, 0 \le j \le d_u,\, 0 \le i' \le d_y,\, 0 \le j' \le d_v\}$, define $S(l, m, n) \subset \mathcal{P}$ by the slice divisibility constraints
+\begin{align*}
+  D_a^{(1)}(u, v) &:= (u + t_a)\prod_{b \in A \setminus \{a\}} (v + t_b) \;\Big|\; P(x, u, s_a, v) \qquad (\forall a \in A_1), \\
+  D_a^{(2)}(u, v) &:= (v + t_a)\prod_{b \in A \setminus \{a\}} (u + t_b) \;\Big|\; P(s_a, u, y, v) \qquad (\forall a \in A_2).
+\end{align*}
+Because $m \ge 1$, we have $d_x + 1 = \lceil (m + l - 1)/2 \rceil \ge l_2$ and $d_y + 1 = \lfloor (m + l - 1)/2 \rfloor \ge l_1$. Choosing $X_0 \subseteq B^+$ ($|X_0| = d_x + 1, X_0 \supseteq A_2$) and $Y_0 \subseteq B^+$ ($|Y_0| = d_y + 1, Y_0 \supseteq A_1$), Lagrange interpolation in $(x, y)$ identifies $\mathcal{P} \cong \bigoplus_{(p, q) \in X_0 \times Y_0} \Pbox_{d_u, d_v}$, on which the constraints act independently per fiber $(p, q)$: fibers with $p \in A_2, q \notin A_1$ have dimension $d_2 := \max(0, d_u - l + 2) d_v$ (codimension $c_2 := W_0 - d_2$, where $W_0 := (d_u + 1)(d_v + 1)$); fibers with $p \notin A_2, q \in A_1$ have dimension $d_1 := d_u \max(0, d_v - l + 2)$ (codimension $c_1 := W_0 - d_1$); and fibers $(a, b) \in A_2 \times A_1$ (hence $a \ne b$) are divisible by $\lcm(D_a^{(2)}, D_b^{(1)}) = \prod_{c \ne a}(u + t_c)\prod_{c \ne b}(v + t_c)$ of bidegree $(l - 1, l - 1)$, giving dimension $d_\cap := \max(0, d_u - l + 2)\max(0, d_v - l + 2)$ and codimension $c_1 + c_2 - \mathrm{over}$ ($\mathrm{over} := W_0 - (d_1 + d_2 - d_\cap)$). Summing over $X_0 \times Y_0$ yields
+\[
+  \dim_{\mathbb{K}} S(l, m, n) = Z(M, N) - l_1(d_x + 1) c_1 - l_2(d_y + 1) c_2 + l_1 l_2\,\mathrm{over}.
+\]
+
+Now let $D$ be any good drawing of $K_{l, m, n}$, and let $T_D \subset E^2$ be the set of ordered pairs $(e, f)$ of crossing independent edges ($|T_D| = 2\crnum(D)$). Define the evaluation map $\mathrm{ev}_D : S(l, m, n) \to \mathbb{K}^{T_D}$, $P \mapsto (P(x_p, w_q, x_{p'}, w_{q'}))_{((p, q), (p', q')) \in T_D}$, and equip $\mathbb{K}^{T_D}$ with the non-degenerate symmetric bilinear form
+\[
+  \Omega_D(\alpha, \beta) := \sum_{(e, f) \in T_D} \lambda_e \lambda_f (x_e + x_f)(w_e + w_f)\, \alpha(e, f)\,\beta(f, e)
+\]
+(where $\lambda_e := \lambda_p^{(B^+)}\lambda_q^{(C^+)}$ for $e = (p, q)$; non-degeneracy holds since $(e, f) \in T_D \iff (f, e) \in T_D$ and independent edges satisfy $x_e \ne x_f, w_e \ne w_f$). By~\cite[Lemma~3.1 and Corollary~3.1]{SS26}, $D$ induces a pairing $R_D : E \times E \to \F_2$ with $R_D(e, f) = \one[(e, f) \in T_D]$ on independent pairs, $R_D(vp, vq) + R_D(vq, vp) = 1$ on adjacent pairs (forming a \emph{transitive} tournament $L_v$ at every vertex $v$ because $D$ is a good drawing), and $\sum_{e, f \in E} z(e) z'(f) R_D(e, f) = 0$ for all $1$-cycles $z, z' \in Z_1(K_{l, m, n}; \mathbb{K})$.
+
+\emph{Isotropy:} For any $P, P' \in S(l, m, n)$, define $H_{P, P'}(e, f) := \lambda_e \lambda_f (x_e + x_f)(w_e + w_f) P(e, f) P'(f, e)$ on $(B^+ \times C^+)^2$. Since $\deg_x, \deg_y \le d_x + d_y + 1 = M - 2$ and $\deg_u, \deg_v \le d_u + d_v + 1 = N - 2$, Lagrange vanishing kills every row sum and column sum of $H_{P, P'}(\cdot, f)$ on $B^+ \times C^+$. At any $a \in A$, adding the row-$s_a$ sum and column-$t_a$ sum in characteristic~$2$ cancels the diagonal phantom cell $(s_a, t_a)$ identically ($2 H_{P, P'}((s_a, t_a), f) = 0$), leaving boundary $\partial(H_{P, P'}(\cdot, f)|_E)(a) = \sum_{a' \ne a}(H_{P, P'}((s_a, t_{a'}), f) + H_{P, P'}((s_{a'}, t_a), f))$. Every off-diagonal phantom cell $(s_a, t_{a'})$ ($a \ne a'$) is annihilated by $(u + t_{a'}) \mid D_a^{(2)}(u, v) \mid P(s_a, u, y, v)$ when $a \in A_2$ and by $(u + t_{a'}) \mid D_a^{(1)}(v, u) \mid P'(y, v, s_a, u)$ when $a \in A_1$. Thus $H_{P, P'}(\cdot, f)|_E$ and $H_{P, P'}(e, \cdot)|_E$ are $1$-cycles in $Z_1(K_{l, m, n}; \mathbb{K})$, so~\cite[Corollary~3.1]{SS26} gives $\sum_{e, f \in E} H_{P, P'}(e, f) R_D(e, f) = 0$. Same-row and same-column adjacent pairs vanish via $(x_e + x_f)(w_e + w_f)$, while both orientations of every mixed adjacent pair $((s_a, W_c), (U_b, t_a))$ and $((U_b, t_a), (s_a, W_c))$ vanish via $(v + t_a) \mid D_a^{(2)}$ ($a \in A_2$) or $(u + t_a) \mid D_a^{(1)}$ ($a \in A_1$). Only independent pairs $(e, f) \in T_D$ survive, proving $\Omega_D(\mathrm{ev}_D(P), \mathrm{ev}_D(P')) = 0$. Hence $\mathrm{ev}_D(S(l, m, n))$ is isotropic for $\Omega_D$, giving $2\dim \mathrm{ev}_D(S(l, m, n)) \le |T_D| = 2\crnum(D)$.
+
+\emph{Injectivity and minimal-degree descent:} Suppose for contradiction that $S(l, m, n) \cap \ker \mathrm{ev}_D \ne \{0\}$, and choose a nonzero $P \in S(l, m, n) \cap \ker \mathrm{ev}_D$ of minimal $x$-degree. We prove $P(x_0, u, x_0, v) = 0$ for every $x_0 \in B^+$:
+\begin{itemize}
+  \item \emph{Ordinary row $x_0 = U_j$ ($j \in B$):} Partition $B^+ \setminus \{j\} = J_1 \sqcup J_2$ with $|J_1| = d_y + 1, J_1 \supseteq A_1$ and $|J_2| = d_x + 1, J_2 \supseteq A_2$, set $L_1(x) := \prod_{r \in J_1}(x + x_r)$ and $L_2(y) := \prod_{r \in J_2}(y + x_r)$, and for arbitrary $Q \in \Pbox_{d_u, d_v}$ form $G(e, f) := \lambda_e \lambda_f (w_q + w_{q'}) P(e, f) L_1(x_p) L_2(x_{p'}) Q(w_{q'}, w_q)$. Here $\deg_x, \deg_y \le d_x + d_y + 1 = M - 2$ and $\deg_u, \deg_v \le 1 + d_u + d_v = N - 2$, while every off-diagonal phantom cell and mixed adjacent pair vanishes (via $L_1 = 0$ on $A_1$, $L_2 = 0$ on $A_2$, or the slice divisors on $P$). By~\cite[Corollary~3.1]{SS26}, $\sum_{e, f \in E} G(e, f) R_D(e, f) = 0$. Independent pairs vanish ($R_D = 0$ outside $T_D$ and $P = 0$ on $T_D$), same-column pairs vanish via $(w_q + w_{q'})$, and same-row pairs with $x_p = x_{p'} \ne U_j$ vanish via $L_1(x_p) L_2(x_p) = 0$. Dividing by $(\lambda_j^{(B^+)})^2 L_1(U_j) L_2(U_j) \ne 0$ leaves $\mathcal{B}_{N, L_j}(P(U_j, \cdot, U_j, \cdot), Q) = 0$ for all $Q \in \Pbox_{d_u, d_v}$, whence Step~1 forces $P(U_j, u, U_j, v) = 0$.
+  \item \emph{Special row $x_0 = s_a$ ($a \in A_2$):} Write $P(s_a, u, s_a, v) = D_a^{(2)}(u, v) F_0(u, v)$ with $F_0 \in \Pbox_{d_u - l + 1, d_v - 1}$. If $d_u - l + 1 < 0$ or $d_v - 1 < 0$, then $F_0 = 0$ trivially; otherwise $(d_u - l + 1) + (d_v - 1) = n - 3$ ($n \ge 3$). Partition $B^+ \setminus \{a\} = J_1 \sqcup J_2$ with $|J_1| = d_y + 1, J_1 \supseteq A_1$ and $|J_2| = d_x + 1, J_2 \supseteq A_2 \setminus \{a\}$, and for arbitrary $Q_0 \in \Pbox_{d_u - l + 1, d_v - 1}$ take $Q(v, u) := D_a^{(2)}(v, u) Q_0(v, u)$ in $G$. Note $\deg_u Q(v, u) \le 1 + (d_v - 1) = d_v$ and $\deg_v Q(v, u) \le (l - 1) + (d_u - l + 1) = d_u$, so $\deg_u, \deg_v$ of $G$ remain at most $1 + d_u + d_v = N - 2$. At $y = s_a$, $D_a^{(2)}(v, u) = (u + t_a)\prod_{b \ne a}(v + t_b) \mid Q(v, u)$ kills every off-diagonal phantom cell $(s_a, t_{a'})$ and mixed adjacent pair $((U_b, t_a), (s_a, W_c))$. Thus the cycle sum collapses to $x = y = s_a$, where $D_a^{(2)}(u, v) D_a^{(2)}(v, u) = \prod_{b \in A}(u + t_b)\prod_{b \in A}(v + t_b)$ annihilates all $u \in A$ or $v \in A$ and cancels $\prod_{b \in A}(W_c + t_b)$ from each $\lambda_c^{(C^+)}$ to leave $\lambda_c^{(C)}$, yielding $\mathcal{B}_{n, L_a}(F_0, Q_0) = 0$ on $\Pbox_{d_u - l + 1, d_v - 1}$; Step~1 forces $F_0 = 0$.
+  \item \emph{Special row $x_0 = s_a$ ($a \in A_1$):} Symmetrically, write $P(s_a, u, s_a, v) = D_a^{(1)}(u, v) F_0(u, v)$ with $F_0 \in \Pbox_{d_u - 1, d_v - l + 1}$, partition $B^+ \setminus \{a\} = J_1 \sqcup J_2$ with $J_1 \supseteq A_1 \setminus \{a\}, J_2 \supseteq A_2$, and take $Q(v, u) := D_a^{(1)}(v, u) Q_0(v, u)$ (again $\deg_u \le d_v, \deg_v \le d_u$); Step~1 forces $F_0 = 0$.
+\end{itemize}
+Now $P(x, u, x, v)$ has $x$-degree at most $d_x + d_y = M - 3 < M$ and vanishes at all $M$ distinct nodes of $B^+$, so $P(x, u, x, v) \equiv 0$, yielding $P(x, u, y, v) = (x + y) P_1(x, u, y, v)$ for a nonzero $P_1 \in \mathcal{P}$ of strictly smaller $x$-degree. Because $(x + s_a)$ (for $a \in A_1$) and $(s_a + y)$ (for $a \in A_2$) are nonzero polynomials independent of $(u, v)$, dividing $P(x, u, s_a, v) = (x + s_a) P_1(x, u, s_a, v)$ and $P(s_a, u, y, v) = (s_a + y) P_1(s_a, u, y, v)$ preserves divisibility by $D_a^{(1)}(u, v)$ and $D_a^{(2)}(u, v)$, so $P_1 \in S(l, m, n)$. Moreover, every independent crossing pair $(e, f) \in T_D$ lies in distinct rows ($x_e \ne x_f$), so $x_e + x_f \ne 0$ and $P_1 \in \ker \mathrm{ev}_D$, contradicting the minimality of $\deg_x P$. Therefore $\ker \mathrm{ev}_D = \{0\}$ and $\crnum(K_{l, m, n}) \ge \dim_{\mathbb{K}} S(l, m, n)$.
+
+For $l = \lfloor c n \rfloor$ and $m = n$ ($0 < c < 1$), we have $Z(M, N) = \frac{(1 + c)^4}{16} n^4 + O(n^3)$, $l_1(d_x + 1) c_1 + l_2(d_y + 1) c_2 = 2 \cdot \frac{cn}{2} \cdot \frac{(1 + c)n}{2} \cdot \frac{c(1 + c) n^2}{2} + O(n^3) = \frac{4 c^2(1 + c)^2}{16} n^4 + O(n^3)$, and $l_1 l_2\,\mathrm{over} = \frac{c^2 n^2}{4} \cdot c^2 n^2 + O(n^3) = \frac{4 c^4}{16} n^4 + O(n^3)$, giving
+\[
+  \crnum(K_{\lfloor c n \rfloor, n, n})
+  \ge \frac{n^4}{16}\bigl((1 + c)^4 - 4 c^2 (1 + c)^2 + 4 c^4\bigr) - O(n^3)
+  = \frac{(1 + 2c - c^2)^2}{16} n^4 - O(n^3).
+\]
+
+\smallskip\noindent\emph{Step 3 ($S_3$-symmetrized averaging on $K_{n, n, n}$).}
+In a good drawing $D$ of $K_{n, n, n}$, sample a uniformly random induced $K_{\lfloor c n \rfloor, n, n}$ by subsampling $\lfloor c n \rfloor$ vertices from one uniformly random color class among $\{A, B, C\}$. A bipartite crossing pair survives with probability $\frac{1 + 2 c^2}{3} + O(n^{-1})$ (probability $1$ if its two color classes are not subsampled, $c^2 + O(n^{-1})$ if one is), and a mixed crossing pair survives with probability $\frac{2c + c^2}{3} + O(n^{-1})$ (probability $c^2 + O(n^{-1})$ if its degree-$2$ color class is subsampled, $c + O(n^{-1})$ if either degree-$1$ class is). Taking expectation of $\crnum(K_{\lfloor c n \rfloor, n, n}) \ge \frac{(1 + 2c - c^2)^2}{16} n^4 - O(n^3)$ and multiplying by $3 / (n^4 / 16)$ yields~\eqref{eq:thm22-avg}.
+\end{proof}
+
+%=============================================================================
+\section{Proof of Theorem~\ref{thm:main-f2}: $\F_2$ Wu--Tutte Structure on $K_{3, 3, 1}$, $K_{3, 4, 1}$, and $K_{2, 2, 2}$}
+\label{sec:thm13}
+%=============================================================================
+
+We work in the exact $\F_2$ Wu--Tutte crossing-parity space of a graph $G = (V, E)$ with independent-edge-pair set $\mathcal{I}(G)$. Any generic drawing $D$ defines a crossing-parity vector $x_D \in \F_2^{\mathcal{I}(G)}$. Two generic drawings of $G$ are connected by Reidemeister moves (which preserve $x_D$) and \emph{edge--vertex switches} $(e, v)$ ($e \in E, v \in V \setminus e$), each of which flips $x_D$ by the switch vector $s_{e, v} \in \F_2^{\mathcal{I}(G)}$ supported on $\{ \{e, e'\} \in \mathcal{I}(G) : v \in e' \}$~\cite{Tut70}. Consequently, for any fixed reference drawing $D_0$ (e.g.\ the straight-line moment-curve drawing $v \mapsto (v + 1, (v + 1)^2)$), every drawing $D$ satisfies the affine $\F_2$-system
+\begin{equation}\label{eq:wu-tutte}
+  \langle w, x_D \rangle_{\F_2} = \langle w, x_{D_0} \rangle_{\F_2} \qquad \forall w \in \mathcal{W}(G) := \operatorname{span}_{\F_2}\{s_{e, v}\}^\perp.
+\end{equation}
+All computations below are performed over exact integer bitmasks in $\F_2$ by Section~1 of \texttt{verifiers/verify\_r8\_k331\_past\_7\_9.py}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-f2}]
+\emph{Part~\textup{(1)} ($4{,}608$-state double-crossing-invariant $K_{3, 3, 1}$ theorem).}
+The graph $K_{3, 3, 1} = (T_A, T_B, \{c\})$ has $15$ edges ($9$ in $E_{AB}$ and $6$ incident to $c$) and $|\mathcal{I}| = 54$ independent edge pairs: $18$ in $AB \times AB$ and $36$ in $d_{AB} := E_{AB} \times E(T_A \cup T_B, \{c\})$ (zero $AC \times BC$ pairs). Exact RREF over $\F_2$ gives $\operatorname{rk}(\{s_{e, v}\}) = 45$ and $\dim \mathcal{W}(K_{3, 3, 1}) = 9$. Putting $\mathcal{W}$ into reduced echelon form with the $36$ $d_{AB}$-columns \emph{first} in pivot order (bit positions $0, \dots, 35$, followed by the $18$ $AB$-columns in positions $36, \dots, 53$) eliminates the $d_{AB}$-columns first and isolates $1$ pure-$AB$ row at the bottom (the Hanani--Tutte parity $\sum_{k = 1}^{18} x_k \equiv 1 \pmod 2$ on $K_{3, 3}$) plus $8$ $d_{AB}$-coupled rows $w^{(r)} = (w^{(r)}_{AB}, w^{(r)}_{d_{AB}})$ ($r = 0, \dots, 7$). Including the affine reference right-hand side $\mathrm{rhs}_r := \langle w^{(r)}, x_{D_0} \rangle_{\F_2}$, any bipartite vector $x_{AB} \in \F_2^{18}$ defines its required $8$-bit coupled syndrome $s(x_{AB}) \in \F_2^8$ by
+\[
+  s(x_{AB})_r := \mathrm{rhs}_r \oplus \langle w^{(r)}_{AB}, x_{AB} \rangle_{\F_2} \qquad (r = 0, \dots, 7),
+\]
+so a mixed completion $x_{d_{AB}} \in \F_2^{36}$ satisfies the $8$ coupled equations of~\eqref{eq:wu-tutte} if and only if $\sum_{k : (x_{d_{AB}})_k = 1} c_k = s(x_{AB})$ in $\F_2^8$, where $c_k := ((w^{(r)}_{d_{AB}})_k)_{r = 0}^7 \in \F_2^8$.
+
+Exact BFS from $0 \in \F_2^8$ using the $36$ $d_{AB}$-columns $\{c_k\}$ reaches all $256$ syndromes in $\F_2^8$, tabulating the exact minimum $d_{AB}$-weight $\operatorname{dist}(s)$ for every $s \in \F_2^8$. Similarly, for each of the $9$ induced $K_{2, 2}$'s $q^* = (I^*, J^*) \subset T_A \times T_B$, assigning each $d_{AB}$-pair $(e_{AB}, e_c)$ its exact non-star incidence count $w_{q^*}(e_{AB}, e_c) := |\{q \ne q^* : e_{AB} \subset I_q \cup J_q,\; e_c \cap (I_q \cup J_q) \ne \emptyset\}| \ge 0$, exact Dijkstra over $\F_2^8$ computes the exact minimum non-star weighted sum $\operatorname{dist}^{\mathrm{ns}}_{q^*}(s)$ for all $256$ syndromes (repeated coordinates cancel mod $2$ without reducing nonnegative weight).
+
+Now enumerate all $4{,}608$ bipartite states with $F_{\mathrm{odd}}(T_A, T_B) = 1$: choose which of the $9$ induced $K_{2, 2}$'s $q^*$ is singly crossed, which of its $2$ independent pairs is crossed, and an arbitrary $8$-bit double-crossing mask $r_{AB} \in \{0, 1\}^8$ on the remaining $8$ $K_{2, 2}$'s (turning on \emph{both} independent pairs of each $r_{AB} = 1$ copy). Every one of the $4{,}608$ states satisfies the Hanani--Tutte parity and yields $\operatorname{dist}(s(x_{AB})) \ge 2$ (exact histogram $\{2: 2016,\, 3: 2304,\, 4: 288\}$) and $\operatorname{dist}^{\mathrm{ns}}_{q^*}(s(x_{AB})) \ge 4$ (exact histogram $\{4: 2304,\, 5: 2304\}$).
+
+\smallskip\noindent\emph{Part~\textup{(2)} (Weight-$3$ classification in $K_{3, 3, 1}$).}
+Evaluating $\operatorname{dist}(s(x_{AB}))$ across all $\binom{18}{3} = 816$ weight-$3$ vectors $x_{AB} \in \F_2^{18}$ certifies that exactly $6$ patterns have $\operatorname{dist} = 0$---and every one of those $6$ involves exactly $3$ $AB$-edges forming a pairwise-crossing perfect matching of $K_{3, 3}$---while all $24$ patterns supported on $1$ pair in $A$ and $3$ pairs in $B$ ($1 \times 3$ rank-$1$ cliques) and all $24$ symmetric ($3 \times 1$) patterns satisfy $\operatorname{dist} \ge 1$ with exact histogram $\{1: 18,\, 3: 6\}$.
+
+\smallskip\noindent\emph{Part~\textup{(3)} ($K_{3, 4, 1}$ theorem).}
+The graph $K_{3, 4, 1}$ has $19$ edges and $|\mathcal{I}| = 96$ independent pairs ($36$ in $AB \times AB$, $60$ in $d_{AB}$). Exact $\F_2$ RREF gives switch rank $74$ and $\dim \mathcal{W}(K_{3, 4, 1}) = 22$; placing the $60$ $d_{AB}$-columns first in pivot order splits $\mathcal{W}$ into $3$ pure-$AB$ equations plus $19$ $d_{AB}$-coupled equations (defining the affine syndrome $s(x_{AB}) \in \F_2^{19}$). Forming the exact syndrome sets $S_0, S_1, S_2, S_3 \subset \F_2^{19}$ of $d_{AB}$-weights $0, 1, 2, 3$ and enumerating all $\binom{36}{2} = 630$ weight-$2$ $AB \times AB$ patterns yields exactly $108$ patterns satisfying all $3$ pure-$AB$ equations. For every one of these $108$ patterns, its syndrome $s = s(x_{AB})$ satisfies $s \notin S_0 \cup S_1 \cup S_2 \cup S_3$ (excluding $d_{AB} \le 3$) and $s \in S_2 \oplus S_2$ (achieving $d_{AB} = 4$ with disjoint support since any overlap would drop weight to $\le 2$, already excluded).
+
+\smallskip\noindent\emph{Part~\textup{(4)} ($K_{2, 2, 2}$ coboundary adversary and $K_{3, 3, 1}$ density lift).}
+On $K_{2, 2, 2}$ ($30$ independent pairs $= 6$ bipartite $+ 24$ mixed), Lemma~\ref{lem:subdiv-k5}(a)(iii) (independently verified across all $8$ states with $f = g = h = 0$ in \texttt{verify\_r8\_k331\_past\_7\_9.py} \S1d) gives $\min \iocr_{\mathrm{mix}} = 4 \cdot \one[r_{AB} \oplus r_{AC} \oplus r_{BC} = 1]$. Setting $r_{AB}(I, J) = \alpha(I) \oplus \beta(J)$, $r_{AC}(I, K) = \alpha(I) \oplus \gamma(K)$, $r_{BC}(J, K) = \beta(J) \oplus \gamma(K)$ satisfies $r_{AB} \oplus r_{AC} \oplus r_{BC} = 0$ identically, achieving zero $K_{2, 2, 2}$ parity surplus.
+
+In contrast, consider $P_1 := \Prob_{T_A, T_B}[F_{\mathrm{odd}}(T_A, T_B) = 1]$ in any drawing of $K_{n, n, n}$. By Hanani--Tutte on $K_{3, 3}$, $F_{\mathrm{odd}}(T_A, T_B) \in \{1, 3, 5, 7, 9\}$ is odd for every $(T_A, T_B)$, so $9 p_1 = \E[F_{\mathrm{odd}}] \ge P_1 + 3(1 - P_1) = 3 - 2 P_1$, giving $P_1 \ge (3 - 9 p_1)_+ / 2$. By part~\textup{(1)}, every $(T_A, T_B, c)$ with $F_{\mathrm{odd}}(T_A, T_B) = 1$ has $d_{AB}(T_A, T_B, c) \ge 2$ regardless of $r_{AB}$. Each $d_{AB}$ crossing pair uses $2$ vertices of one of $(A, B)$, $1$ vertex of the other, and $1$ vertex of $C$, hence lies in exactly $(n - 2)\binom{n - 1}{2}$ copies of $K_{3, 3, 1}$ out of $\binom{n}{3}^2 n$ total copies. Double-counting yields
+\[
+  C_{d_{AB}}
+  \ge \frac{2 P_1 \binom{n}{3}^2 n}{(n - 2)\binom{n - 1}{2}}
+  = \frac{n^3(n - 1)}{9}\, P_1
+  = \frac{16}{9} P_1 \cdot \frac{n^4}{16}\Bigl(1 - \frac{1}{n}\Bigr).
+\]
+At $p_1 = 1/4$, $P_1 \ge 3/8$ and $\frac{16}{9} P_1 = \frac{2}{3}$, proving $\liminf_{n \to \infty} C_{d_{AB}} / (n^4 / 16) \ge 2/3$.
+\end{proof}
+
+%=============================================================================
+\section{Proof of Theorem~\ref{thm:main-phantom-gc}: Phantom Barrier and $3$-Line Goodman-Complement}
+\label{sec:thm12}
+%=============================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-phantom-gc}]
+\emph{Part~\textup{(1)} (Phantom-Marginal $7/9$ structural barrier).}
+For any $p \in [\frac{1}{4}, \frac{1}{2}]$, let $(X, Y)$ follow $\nu_p$: $\Prob[(X, Y) = (\frac{1}{2}, \frac{1}{2})] = 2p$ and $\Prob[(X, Y) = (0, 0)] = 1 - 2p$. Directly, $\E[X] = \E[Y] = 2p \cdot \frac{1}{2} = p$, $\phi(X) = \phi(Y) \equiv 0$, and since $\frac{1}{4} \le p$,
+\[
+  \E\bigl[\min(XY, p)\bigr] = 2p \cdot \min\Bigl(\frac{1}{4}, p\Bigr) = \frac{p}{2}.
+\]
+With $\phi \equiv 0$, the local inequality~\eqref{eq:master-local} with single-side triangle upper bound $\E[fgh] \le \E[\min(r_f r_g, p)]$ (and cyclic permutations) reduces to $m_{\min} = 2 + 2p - 4(p/2) = 2$ identically for all $p \in [\frac{1}{4}, \frac{1}{2}]$. Setting $p_1 = p_2 = p_3 = p = \frac{5}{12} \in [\frac{1}{4}, \frac{1}{2}]$ (so $b = 12 p = 5$, the crossover of $b + m$ and $6 + m/2$) gives:
+\begin{itemize}
+  \item For $\iocr$ and $+\text{Zar}$: $\max(b + 2, 6 + 1) / 9 = 7/9$ (at $b = 5$);
+  \item For Balogh ($A_1 = 2, A_2 = 1, R = 12 \cdot \frac{96936}{100000}$): at $b = \frac{R - 2}{2} = 4.81616$ ($p = \frac{b}{12} \in [\frac{1}{4}, \frac{1}{2}]$), $(b + 2)/9 = \frac{1}{9}(\frac{1}{2}\cdot 2 + \frac{1}{2} R) = \frac{42601}{56250}$;
+  \item For Zero-Flag Lemma~\ref{lem:bip-inputs}(c) at $c = 361/1000$ ($A_1 = 1 + 2c^2$, $A_2 = 2c + c^2$, $R = 3(1 + 2c - c^2)^2$, $d_{\mathrm{bip}} = 4(A_1 - A_2)/A_2$, $\theta_b = \frac{4}{4 + d_{\mathrm{bip}}}$): at $b = \frac{R - 2 A_2}{A_1}$ ($p = \frac{b}{12} \approx 0.390 \in [\frac{1}{4}, \frac{1}{2}]$), $(b + 2)/9 = \frac{1}{9}((1 - \theta_b)\cdot 2 + \theta_b (R / A_2)) = \frac{2805656039041}{3781926000000}$.
+\end{itemize}
+(Exact arithmetic verified in \texttt{verifiers/verify\_r8\_k331\_past\_7\_9.py}, Section~2.)
+
+\smallskip\noindent\emph{Part~\textup{(2)} ($3$-Line Goodman-Complement triangle theorem).}
+First establish~\eqref{eq:S-max}. For every $u, v \in [0, 1]$, we have $w_0(u) = (1 - 2u)_+ = 1 - 2u + \phi(u) \in [0, 1]$ identically, and $ab \le \frac{a + b}{2}$ for all $a, b \in [0, 1]$. Hence
+\[
+  U_A = \E_I\bigl[w_0(r_f(I)) w_0(r_g(I))\bigr]
+  \le \frac{1}{2}\E_I\bigl[w_0(r_f(I)) + w_0(r_g(I))\bigr]
+  = 1 - (p_1 + p_2) + \frac{\mu_{rf} + \mu_{rg}}{2}.
+\]
+Summing cyclically over $(A, B, C)$ gives $S = U_A + U_B + U_C \le 3 - 2(p_1 + p_2 + p_3) + 3\bar{\mu}$; since $U_A, U_B, U_C \in [0, 1]$, clamping to $[0, 3]$ yields~\eqref{eq:S-max} for every arbitrary asymmetric $6$-tuple of marginals.
+
+Next, draw $(I, J, K)$ uniformly from $\mathcal{A} \times \mathcal{B} \times \mathcal{C}$ together with three independent auxiliary coins $\xi_A, \xi_B, \xi_C \sim \mathrm{Unif}[0, 1]$ (independent of $(I, J, K)$), and define the three events
+\begin{align*}
+  E_A &:= \bigl\{\xi_A \le w_0(r_f(I)) w_0(r_g(I))\bigr\}, \\
+  E_B &:= \bigl\{\xi_B \le w_0(c_f(J)) w_0(r_h(J))\bigr\}, \\
+  E_C &:= \bigl\{\xi_C \le w_0(c_g(K)) w_0(c_h(K))\bigr\}.
+\end{align*}
+Because $E_A$ depends solely on $(I, \xi_A)$, $E_B$ solely on $(J, \xi_B)$, and $E_C$ solely on $(K, \xi_C)$, the three events $E_A, E_B, E_C$ are \emph{mutually independent} (even though $r_f(I)$ and $r_g(I)$ are correlated on $\mathcal{A}$!), with $\Prob[E_A] = U_A$, $\Prob[E_B] = U_B$, and $\Prob[E_C] = U_C$. Put $T := \{\bar{f}(I, J)\bar{g}(I, K)\bar{h}(J, K) = 1\}$. By the pointwise union inequality $\one_{T} \ge \one_{T \cap (E_A \cup E_B \cup E_C)} \ge \one_{T \cap E_A} + \one_{T \cap E_B} + \one_{T \cap E_C} - \one_{E_A \cap E_B} - \one_{E_A \cap E_C} - \one_{E_B \cap E_C} + \one_{E_A \cap E_B \cap E_C}$ (which holds identically for all indicator values in $\{0, 1\}^4$: if $T = 0$ and $k \in \{0, 1, 2, 3\}$ of the events $E_A, E_B, E_C$ occur, the right-hand side equals $0, 0, -1, -2 \le 0$ respectively; if $T = 1$, it is exact inclusion--exclusion $\one_{E_A \cup E_B \cup E_C} \le 1$), taking expectations yields
+\begin{equation}\label{eq:gc-ie}
+  \E[\bar{f}\bar{g}\bar{h}] = \Prob[T]
+  \ge \Prob[T \cap E_A] + \Prob[T \cap E_B] + \Prob[T \cap E_C] - (U_A U_B + U_A U_C + U_B U_C - U_A U_B U_C).
+\end{equation}
+Conditioned on $I$, the indicators $\bar{f}(I, J)$ and $\bar{g}(I, K)$ are independent (depending on $J$ and $K$ respectively) with product mean $(1 - r_f(I))(1 - r_g(I))$, while $\E_{J, K}[h(J, K)] = p_3$; hence by $\bar{f}\bar{g}\bar{h} \ge (\bar{f}\bar{g} - h)$,
+\[
+  \Prob[T \cap E_A]
+  = \E_I\Bigl[w_0(r_f(I)) w_0(r_g(I))\,\E_{J, K}\bigl[\bar{f}\bar{g}\bar{h} \mid I\bigr]\Bigr]
+  \ge \E_I\Bigl[w_0(r_f) w_0(r_g)\bigl((1 - r_f)(1 - r_g) - p_3\bigr)_+\Bigr],
+\]
+and cyclically for $\Prob[T \cap E_B]$ and $\Prob[T \cap E_C]$. Finally, apply the $1$-line AM--GM corner linearization:
+\begin{align*}
+  U_A U_B + U_A U_C + U_B U_C - U_A U_B U_C
+  &= S - 1 + (1 - U_A)(1 - U_B)(1 - U_C) \\
+  &\le S - 1 + \Bigl(1 - \frac{S}{3}\Bigr)^3
+   = \Bigl(\frac{S}{3} - \frac{S^2}{27}\Bigr) S.
+\end{align*}
+Since $\frac{d}{dS}(\frac{S}{3} - \frac{S^2}{27}) = \frac{1}{3} - \frac{2S}{27} \ge \frac{1}{9} > 0$ on $[0, 3]$, replacing $S$ inside the parenthesized factor by any upper bound $S_{\max} \in [S, 3]$ preserves the inequality and proves~\eqref{eq:gc-main}.
+
+For the Phantom distribution $\nu_p$ ($p \in (\frac{1}{4}, \frac{1}{2})$), $U_A = U_B = U_C = 1 - 2p =: U$, and~\eqref{eq:gc-ie} gives $\E[\bar{f}\bar{g}\bar{h}] \ge 3 U(1 - p) - (3 U^2 - U^3)$. Substituting into $\E[fgh] = 1 - 3p + 3(p/2) - \E[\bar{f}\bar{g}\bar{h}]$ yields at $p = 52/125$: $\E[fgh] \le \frac{315614}{1953125} < 0.161595 < \frac{26}{125} = p/2$ and $m \ge \frac{4268794}{1953125} > 2.185622 > 2$; at $p = 5/12$: $\E[fgh] \le \frac{35}{216} < 0.162038 < \frac{5}{24} = p/2$ and $m \ge \frac{59}{27} > 2.185185 > 2$. On a rank-$1$ clique $f = \one_{S_A \times S_B}, g = \one_{S_A \times S_C}, h = \one_{S_B \times S_C}$ ($|S_A| = |S_B| = |S_C| = c \ge \frac{1}{2}$), $w_0(c) = 0$, $U_A = U_B = U_C = 1 - c$, and $\E[\bar{f}\bar{g}\bar{h}] = 1 - 3c^2 + 2c^3 = 3(1-c)(1-c^2) - (3(1-c)^2 - (1-c)^3)$ holds with exact equality.
+\end{proof}
+
+%=============================================================================
+\section{Proof of Theorem~\ref{thm:main-quad}: Master Decoupling, Exact 2D Bernstein, and 4D Slab Certification}
+\label{sec:thm11}
+%=============================================================================
+
+We now assemble the exact decoupled lower bound certified in Section~3 of the standalone script \texttt{verifiers/verify\_r8\_k331\_past\_7\_9.py}.
+
+\subsection{Master decoupled inequality with $6$ slopes, simplex $W$, and 1D $\bar{\mu}$ stratification}
+Fix a rational kernel parameter tuple
+\[
+  \mathcal{K} := \bigl(\tau_0, M,\; \lambda_{12}, \lambda_{13}, \lambda_{23},\; B_1, B_2, B_3,\; L_1, L_2, L_3,\; \theta, \gamma,\; c_s, d_q,\; w_0, w_1, w_2\bigr)
+\]
+satisfying $\tau_0 \in [\frac{1}{2}, 1)$, $M \in [0, 1]$, $\lambda_{12}, \lambda_{13}, \lambda_{23} \in [0, 1]$, $\theta \in [0, 1]$, $\gamma, c_s, d_q, B_k, L_k \in \Q$, and simplex weights $w_0, w_1, w_2 \ge 0$ with $w_0 + w_1 + w_2 = 1$.
+
+\begin{proposition}[Exact Master Decoupled Kernel Inequality]
+\label{prop:master-decouple}
+Fix a 3D density box $\mathcal{B}_p = [p_{1,\mathrm{lo}}, p_{1,\mathrm{hi}}] \times [p_{2,\mathrm{lo}}, p_{2,\mathrm{hi}}] \times [p_{3,\mathrm{lo}}, p_{3,\mathrm{hi}}] \subset [0, 1]^3$, a 1D excess band $[\mu_{\mathrm{lo}}, \mu_{\mathrm{hi}}] \subset [0, 1]$, and six rational slopes $\mathbf{a} = (a_{0x}, a_{0y}, a_{1x}, a_{1y}, a_{2x}, a_{2y}) \in \Q^6$. Define:
+\begin{itemize}
+  \item for each side $s \in \{0, 1, 2\}$ (corresponding to parts $A, B, C$ with marginal pairs $(r_f, r_g), (c_f, r_h), (c_g, c_h)$ and opposite density $z_s \in \{p_3, p_2, p_1\}$), the side weight $c_{\min, s} := 4(1 - \theta) w_s$, side Lipschitz constant $L_{z, s} := 4(1 - \theta) w_s + 4\theta$, and side function on $[0, 1]^2$:
+  \begin{multline*}
+    F_s(x, y; z) := \frac{2}{3} + \frac{2}{3}\bigl(\alpha_s T(x, y) + \beta_s T(y, x)\bigr)
+      - B_{i_s} w_L(x) - B_{j_s} w_L(y) - L_{i_s} g_M(x) - L_{j_s} g_M(y) \\
+      - \frac{c_s}{2}\bigl(\phi(x) + \phi(y)\bigr)
+      - c_{\min, s}\min(xy, z) - 4\theta xy - 4\theta\gamma w_0(x) w_0(y) \\
+      + 4\theta w_0(x) w_0(y)\bigl((1 - x)(1 - y) - z\bigr)_+,
+  \end{multline*}
+  with $(\alpha_0, \beta_0, i_0, j_0) = (\lambda_{13}, \lambda_{23}, 1, 2)$, $(\alpha_1, \beta_1, i_1, j_1) = (\lambda_{12}, 1 - \lambda_{23}, 1, 3)$, and $(\alpha_2, \beta_2, i_2, j_2) = (1 - \lambda_{12}, 1 - \lambda_{13}, 2, 3)$, and side minimum
+  \[
+    H_s(a_x, a_y; z) := \min_{(x, y) \in [0, 1]^2} \bigl(F_s(x, y; z) - a_x x - a_y y\bigr);
+  \]
+  \item for each pair $q \in \{0, 1, 2\}$ (encoding the three bilinear Louvre cross-terms with $(a, b, c_{ab}) = (2, 3, \lambda_{23}), (1, 3, \lambda_{13}), (1, 2, \lambda_{12})$), the 4D breakpoint hull $\mathcal{H}_4 := \conv\{(u, w_L(u), g_M(u), \phi(u)) : u \in \mathcal{U}_0\}$ ($\mathcal{U}_0 := \{0, \frac{1}{2}, \tau_0, \frac{1+M}{2}, 1\}$), its slab projection $\mathcal{S}(p_{\mathrm{lo}}, p_{\mathrm{hi}}) := \{(t, w, \mu) : \exists u \in [p_{\mathrm{lo}}, p_{\mathrm{hi}}],\, (u, t, w, \mu) \in \mathcal{H}_4\}$, and
+  \begin{multline*}
+    Q_{\min}^{(q)}\bigl([p_{a,\mathrm{lo}}, p_{a,\mathrm{hi}}], [p_{b,\mathrm{lo}}, p_{b,\mathrm{hi}}]\bigr)
+    := \min_{\substack{(t_1, w_1, \mu_1) \in \mathcal{S}(p_{a,\mathrm{lo}}, p_{a,\mathrm{hi}}) \\ (t_2, w_2, \mu_2) \in \mathcal{S}(p_{b,\mathrm{lo}}, p_{b,\mathrm{hi}})}}
+    \Bigl(B_a t_1 + L_a w_1 - \frac{d_q}{2}\mu_1 \\
+    + B_b t_2 + L_b w_2 - \frac{d_q}{2}\mu_2 + \frac{2}{3}\bigl(c_{ab} t_1 w_2 + (1 - c_{ab}) t_2 w_1\bigr)\Bigr);
+  \end{multline*}
+  \item the compensation scalars
+  \begin{align*}
+    \mu_{\mathrm{comp}} &:= 3(c_s + d_q)\cdot \begin{cases} \mu_{\mathrm{lo}} & \text{if } c_s + d_q \ge 0, \\ \mu_{\mathrm{hi}} & \text{if } c_s + d_q < 0, \end{cases} \\
+    S_{\max} &:= \clamp_{[0, 3]}\bigl(3 - 2(p_{1,\mathrm{lo}} + p_{2,\mathrm{lo}} + p_{3,\mathrm{lo}}) + 3\mu_{\mathrm{hi}}\bigr),
+    \qquad \gamma_{\mathrm{box}} := \frac{S_{\max}}{3} - \frac{S_{\max}^2}{27}, \\
+    \mathrm{gc}_{\mathrm{const}} &:= -4\theta - 4\theta(\gamma_{\mathrm{box}} - \gamma)_+ S_{\max}.
+  \end{align*}
+\end{itemize}
+Set $(L_{z, p_1}, L_{z, p_2}, L_{z, p_3}) := (L_{z, 2}, L_{z, 1}, L_{z, 0})$, $C_m := H_0(a_{0x}, a_{0y}; p_{3,\mathrm{lo}}) + H_1(a_{1x}, a_{1y}; p_{2,\mathrm{lo}}) + H_2(a_{2x}, a_{2y}; p_{1,\mathrm{lo}}) + \sum_{q=0}^2 Q_{\min}^{(q)} + \mu_{\mathrm{comp}} + \mathrm{gc}_{\mathrm{const}} + \sum_{k=1}^3 L_{z, p_k} p_{k,\mathrm{lo}}$, and
+\[
+  a_1 := a_{0x} + a_{1x} + \frac{2}{3} + 4\theta - L_{z, p_1}, \quad
+  a_2 := a_{0y} + a_{2x} + \frac{2}{3} + 4\theta - L_{z, p_2}, \quad
+  a_3 := a_{1y} + a_{2y} + \frac{2}{3} + 4\theta - L_{z, p_3}.
+\]
+Then for every drawing $D$ of $K_{n, n, n}$ whose density triple $(p_1, p_2, p_3) \in \mathcal{B}_p$ and average excess $\bar{\mu} \in [\mu_{\mathrm{lo}}, \mu_{\mathrm{hi}}]$,
+\begin{equation}\label{eq:master-linear}
+  m_{\iocr, n} \;\ge\; C_m + a_1 p_1 + a_2 p_2 + a_3 p_3 - \frac{2}{n - 1}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Start from Lemma~\ref{lem:louvre-and-zc}(a). For each of the three orientations in~\eqref{eq:master-local}, apply a convex combination of Lemma~\ref{lem:louvre-and-zc}(c) in the two coordinate directions with weights $(\lambda_{23}, 1 - \lambda_{23})$ on $(1 - f)\max(a_g, b_h)$, $(\lambda_{13}, 1 - \lambda_{13})$ on $(1 - g)\max(a_f, d_h)$, and $(\lambda_{12}, 1 - \lambda_{12})$ on $(1 - h)\max(b_f, d_g)$. Because the two marginals in each Louvre cross-term lie on \emph{distinct} parts (e.g.\ $\E_{I, J}[w_L(r_g(I)) g_M(r_h(J))] = \E_I[w_L(r_g)]\,\E_J[g_M(r_h)]$), each cross-term factors into a product of expectations of individual marginals.
+
+Next bound $-4\,\E[fgh]$ as a convex combination with weight $(1 - \theta)$ of the simplex single-side bound $\E[fgh] \le w_0\,\E_I[\min(r_f r_g, p_3)] + w_1\,\E_J[\min(c_f r_h, p_2)] + w_2\,\E_K[\min(c_g c_h, p_1)]$ (valid since $f(I, J) g(I, K) h(J, K) \le \min(f(I, J) g(I, K),\, h(J, K))$, taking $\E_{J, K}[\cdot \mid I]$ gives $\le \min(r_f r_g, p_3)$) and with weight $\theta$ of Theorem~\ref{thm:main-phantom-gc}(2):
+\begin{multline*}
+  -4\theta\,\E[fgh]
+  \ge -4\theta + 4\theta(p_1 + p_2 + p_3) - 4\theta\,\E[r_f r_g + c_f r_h + c_g c_h] \\
+      + 4\theta\sum_{s = 0}^2 \E\bigl[w_0(x_s) w_0(y_s)((1 - x_s)(1 - y_s) - z_s)_+\bigr]
+      - 4\theta \gamma_{\mathrm{box}} S.
+\end{multline*}
+Using $-\gamma_{\mathrm{box}} S = -\gamma S - (\gamma_{\mathrm{box}} - \gamma) S \ge -\gamma S - (\gamma_{\mathrm{box}} - \gamma)_+ S_{\max}$ (since $0 \le S \le S_{\max}$), and adding and subtracting:
+\begin{enumerate}
+  \item the $B, L$ shift terms $\sum_{s = 0}^2 (B_{i_s}\E[w_L(x_s)] + B_{j_s}\E[w_L(y_s)] + L_{i_s}\E[g_M(x_s)] + L_{j_s}\E[g_M(y_s)])$, which pair exactly with the Louvre cross-terms to form the three $Q^{(q)}$ sums;
+  \item the excess penalty $-3(c_s + d_q)\bar{\mu} + 3(c_s + d_q)\bar{\mu}$, distributing $-\frac{c_s}{2}(\phi(x_s) + \phi(y_s))$ to the three side functions $F_s$ and $-\frac{d_q}{2}(\mu_1 + \mu_2)$ to the three $Q^{(q)}$ terms, while lower-bounding $+3(c_s + d_q)\bar{\mu} \ge \mu_{\mathrm{comp}}$ on $[\mu_{\mathrm{lo}}, \mu_{\mathrm{hi}}]$ (exact zero when $c_s + d_q = 0$!);
+  \item the six linear slope terms $a_{0x} \E[r_f] + a_{0y} \E[r_g] + a_{1x} \E[c_f] + a_{1y} \E[r_h] + a_{2x} \E[c_g] + a_{2y} \E[c_h] = (a_{0x} + a_{1x}) p_1 + (a_{0y} + a_{2x}) p_2 + (a_{1y} + a_{2y}) p_3$,
+\end{enumerate}
+produces exact identity-preserving separation:
+\begin{multline*}
+  m_{\iocr, n} + \frac{2}{n - 1}
+  \ge \sum_{s = 0}^2 H_s(a_{sx}, a_{sy}; z_s) + \sum_{q = 0}^2 Q^{(q)} + \mu_{\mathrm{comp}} + \mathrm{gc}_{\mathrm{const}} \\
+      + \Bigl(\frac{2}{3} + 4\theta\Bigr)\sum_{k=1}^3 p_k + (a_{0x} + a_{1x}) p_1 + (a_{0y} + a_{2x}) p_2 + (a_{1y} + a_{2y}) p_3.
+\end{multline*}
+For any marginal $U \in [0, 1]$ with $\E[U] \in [p_{\mathrm{lo}}, p_{\mathrm{hi}}]$, the piecewise-linear vector $(u, w_L(u), g_M(u), \phi(u))$ has all breakpoints in $\{0, \frac{1}{2}, \tau_0, \frac{1 + M}{2}, 1\}$, so $(\E[U], \E[w_L(U)], \E[g_M(U)], \E[\phi(U)]) \in \mathcal{H}_4$, hence $(\E[w_L(U)], \E[g_M(U)], \E[\phi(U)]) \in \mathcal{S}(p_{\mathrm{lo}}, p_{\mathrm{hi}})$. Minimizing each $Q^{(q)}$ separately over the product of two compact polytopes $\mathcal{S} \times \mathcal{S}$ is valid without identifying row and column marginals and attains its minimum at a pair of extreme vertices (since the objective is separately affine in $(t_1, w_1, \mu_1)$ and $(t_2, w_2, \mu_2)$).
+
+Finally, on $[0, 1]^2$, the $z$-dependence of $F_s(x, y; z)$ is $-c_{\min, s}\min(xy, z) + 4\theta w_0(x) w_0(y)((1 - x)(1 - y) - z)_+$, which is nonincreasing in $z$ with Lipschitz constant at most $c_{\min, s} + 4\theta = L_{z, s}$ (as $0 \le w_0(x) w_0(y) \le 1$). Hence for every $z_s \ge z_{s, \mathrm{lo}}$,
+\[
+  H_s(a_{sx}, a_{sy}; z_s) \;\ge\; H_s(a_{sx}, a_{sy}; z_{s, \mathrm{lo}}) - L_{z, s}(z_s - z_{s, \mathrm{lo}}).
+\]
+Collecting the coefficients of $p_1, p_2, p_3$ yields~\eqref{eq:master-linear}.
+\end{proof}
+
+\subsection{Exact 2D Bernstein, 4D slab, $\theta$-breakpoint, and 3D branch-and-bound certification}
+
+Every bound in \texttt{verifiers/verify\_r8\_k331\_past\_7\_9.py} (Section~3) is certified with zero floating-point arithmetic via five exact steps:
+\begin{enumerate}
+  \item \emph{Exact $G = 128$ Lipschitz snap and 2D tensor-product Bernstein certification:} To lower-bound $H_s(a_{sx}, a_{sy}; z)$ at any rational $z \in [0, 1]$, we snap to grid points $z_{\mathrm{lo}} = \lfloor 128 z \rfloor / 128$ and $z_{\mathrm{hi}} = \min(z_{\mathrm{lo}} + \frac{1}{128}, 1)$ and take $\max(H_s^{\mathrm{grid}}(z_{\mathrm{hi}}),\, H_s^{\mathrm{grid}}(z_{\mathrm{lo}}) - L_{z, s}(z - z_{\mathrm{lo}}))$, valid by monotonicity and $L_{z, s}$-Lipschitzness. On each breakpoint cell $[x_0, x_1] \times [y_0, y_1]$ of $\{0, \frac{1}{2}, \tau_0, \frac{1+M}{2}, 1\}^2$, the nonsmooth terms $-\min(xy, z) = \max(-z, -xy)$ and $((1 - x)(1 - y) - z)_+ = \max(0, (1 - x)(1 - y) - z)$ rewrite $F_s(x, y; z) - a_x x - a_y y - c_{\mathrm{try}} \ge 0$ as $\max_{P \in \mathcal{P}_{\mathrm{cell}}} P(x, y) \ge 0$ for a finite tuple of $\le 4$ bivariate rational polynomials. Clearing positive common denominators yields exact integer polynomials; on any sub-rectangle $[a_x, b_x] \times [a_y, b_y]$, exact integer conversion to the 2D tensor-product Bernstein basis $B_{r, d_x}(u) B_{s, d_y}(v) \ge 0$ certifies $P \ge 0$ whenever all integer Bernstein coefficients are $\ge 0$ (recursively bisecting if needed).
+  \item \emph{Exact 4D breakpoint slab minimization $Q_{\min}^{(q)}$:} The polytope $\mathcal{H}_4$ has at most $5$ vertices, so its slice at $u = p_{\mathrm{lo}}$ or $u = p_{\mathrm{hi}}$ has vertices among the hull vertices with $u = p$ and all pairwise segment intersections with the hyperplane $u = p$; taking the union with interior hull vertices ($p_{\mathrm{lo}} < u < p_{\mathrm{hi}}$) yields a finite vertex superset of $\mathcal{S}(p_{\mathrm{lo}}, p_{\mathrm{hi}})$ over which the separately affine objective is minimized in exact \texttt{Fraction} arithmetic.
+  \item \emph{Exact piecewise-affine $\theta$-breakpoint maximization:} Given~\eqref{eq:master-linear} ($m \ge C_m + \sum a_k p_k - O(n^{-1})$):
+  \begin{itemize}
+    \item in the $\iocr$ regime~\eqref{eq:iocr-master}, every $\vartheta \in [0, 1]$ gives the convex combination
+    \[
+      b + m \ge (1 - \vartheta)(4\textstyle\sum p_k + m) + \vartheta(6 + \tfrac{1}{2} m)
+      \ge 6\vartheta + (1 - \tfrac{\vartheta}{2}) C_m + \sum_{k=1}^3 \bigl(4(1 - \vartheta) + (1 - \tfrac{\vartheta}{2}) a_k\bigr) p_k - O(n^{-1});
+    \]
+    \item in each $\crnum$ regime ($A_1 b + A_2 m \ge R - o(1)$, $d_{\mathrm{bip}} := 4(A_1 - A_2)/A_2$), every $\vartheta \in [0, 1]$ gives
+    \[
+      b + m \ge (1 - \vartheta) C_m + \vartheta \frac{R}{A_2} + \sum_{k=1}^3 \bigl((1 - \vartheta)(4 + a_k) - \vartheta d_{\mathrm{bip}}\bigr) p_k - o(1).
+    \]
+  \end{itemize}
+  Minimizing each linear $p_k$-term over $[p_{k,\mathrm{lo}}, p_{k,\mathrm{hi}}]$ yields a concave piecewise-affine lower bound in $\vartheta \in [0, 1]$ whose exact breakpoints occur at $\vartheta \in \{0, 1\}$ and where a $p_k$-coefficient vanishes; evaluating at all exact rational breakpoints and taking the maximum is $100\%$ sound.
+  \item \emph{Complete 3D $p$-box and 8-band $\bar{\mu}$ branch-and-bound:} Starting from $[0, 1]^3$, we prune symmetry-redundant boxes ($p_{1,\mathrm{lo}} > p_{2,\mathrm{hi}}$ or $p_{2,\mathrm{lo}} > p_{3,\mathrm{hi}}$), pure bipartite-cut boxes ($b_{\mathrm{hi}} < b_{\mathrm{cut}}$ in $\crnum$ regimes), Lemma~\ref{lem:louvre-and-zc}(b) boxes (using exact squared-verified rational upper bounds on $\sqrt{p_1 p_2 p_3}$), Stage-1 unsplit kernels ($15$ kernels covering all $\bar{\mu} \in [0, 1]$ simultaneously, including asymmetric Louvre, simplex-$W$, and zero-sum $c_s + d_q = 0$ kernels), and Stage-2 1D $\bar{\mu}$-stratified Goodman-Complement + Louvre kernels ($16$ kernels covering all $8$ exact contiguous bands partitioning $[0, 1]$: $[0, \frac{1}{50}], [\frac{1}{50}, \frac{1}{20}], [\frac{1}{20}, \frac{7}{100}], [\frac{7}{100}, \frac{9}{100}], [\frac{9}{100}, \frac{3}{25}], [\frac{3}{25}, \frac{3}{20}], [\frac{3}{20}, \frac{19}{100}], [\frac{19}{100}, 1]$); any remaining box bisects its widest $p_k$-interval.
+  \item \emph{Transfer across asymptotic $o(1)$ finite-$n$ error:} Every accepted terminal leaf $L$ (including bipartite-only leaves) certifies a strict positive rational margin $\delta_L := \text{bound}_L / 9 - T > 0$. Since the finite cover has only finitely many leaves, $\delta_{\min} := \min_L \delta_L > 0$ is strictly positive. In regimes~\textup{(1)} and~\textup{(4)} the combined finite-$n$ error is uniformly $O(n^{-1})$, while in regimes~\textup{(2)} and~\textup{(3)} the input error is $o(1)$; in every case the error is $< \delta_{\min}/2$ for all sufficiently large $n$, proving $\liminf_{n \to \infty} \iocr(K_{n, n, n})/A(n, n, n) > T$ (resp.\ $\crnum/A > T$).
+\end{enumerate}
+
+Running \texttt{verifiers/verify\_r8\_k331\_past\_7\_9.py} certifies all four regimes in Theorem~\ref{thm:main-quad} with zero floating-point operations (Table~\ref{tab:cert-summary}), completing the proof. \qed
+
+%=============================================================================
+\section{Reproducibility, Verification Summary, and Honest Disclosure}
+\label{sec:repro}
+%=============================================================================
+
+All computational proofs and algebraic checks in Sections~\ref{sec:thm13}--\ref{sec:thm11} are packaged in a single self-contained pure-Python standard-library script \texttt{verifiers/verify\_r8\_k331\_past\_7\_9.py} (importing only \texttt{fractions}, \texttt{heapq}, \texttt{itertools}, \texttt{math}, and \texttt{time}; zero IEEE-754 \texttt{float} objects created at runtime, zero \texttt{assert} statements, zero SAT solvers, zero third-party packages, zero temporary files). Running
+\begin{center}
+  \texttt{python3 -B -O -W error run\_all\_knnn\_pure.py}
+\end{center}
+strictly verifies the exact $5$-file \texttt{SHA256SUMS} integrity manifest (requiring it to exist, be non-empty, have zero duplicates, and match the exact bundle inventory) and executes the verifier under \texttt{-B -O -W error}, checking exit code $0$ and empty stderr.
+
+Because \texttt{verifiers/verify\_r8\_k331\_past\_7\_9.py} is preserved verbatim from its audited source, Table~\ref{tab:label-map} records the exact one-to-one mapping between theorem labels in this paper and the internal section labels printed by the verifier, and Table~\ref{tab:cert-summary} summarizes all four certified regimes of Theorem~\ref{thm:main-quad} ($26$ exact kernels, $778$ cached 2D Bernstein certificates, $62{,}575$ 2D Bernstein sub-boxes).
+
+\begin{table}[ht]
+\centering
+\caption{Exact one-to-one cross-reference between paper labels and verbatim verifier labels in \texttt{verifiers/verify\_r8\_k331\_past\_7\_9.py}.}
+\label{tab:label-map}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Paper Reference & Verifier Section / Label & Mathematical Content \\
+\midrule
+Theorem~\ref{thm:main-quad} & Section~3 (\texttt{Theorem 4.20}) & Quadruple exact-rational bounds \\
+Theorem~\ref{thm:main-phantom-gc} & Section~2 (\texttt{Theorem 4.19}) & Phantom barrier \& Goodman-Compl. \\
+Theorem~\ref{thm:main-f2} & Section~1 (\texttt{Theorem 4.18}) & $4{,}608$-state $K_{3, 3, 1}$, $K_{3, 4, 1}$, $K_{2, 2, 2}$ \\
+Lemma~\ref{lem:louvre-and-zc}\textup{(b)} & \texttt{zc\_m\_box\_exact} (\texttt{Lem.\ 4.15b}) & Degree-excess, LW, linear-excess \\
+Lemma~\ref{lem:bip-inputs}\textup{(c)} & \texttt{Thm 2.2} ($c = 361/1000$) & Zero-flag polynomial averaging \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Exact-rational certification summary for Theorem~\ref{thm:main-quad} (zero \texttt{float}, $26$ kernels, $778$ cached 2D Bernstein certificates, $62{,}575$ 2D sub-boxes).}
+\label{tab:cert-summary}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccrr@{}}
+\toprule
+Regime & Certified Bound & Decimal & Leaves & Min.\ Margin \\
+\midrule
+\textup{(1)} Arbitrary $\iocr/A$ (mod~\cite[Thm~2]{SS26}) & $> 387/500$ & $0.774000$ & $2{,}377$ & $0.000000767$ \\
+\textup{(2)} Good $\crnum/A$ ($+$ Ord.\ Zarankiewicz) & $> 1549/2000$ & $0.774500$ & $2{,}073$ & $0.000000133$ \\
+\textup{(3)} Good $\crnum/A$ (Zero-Zar $+$ Balogh~\cite{BLS26}) & $> 151/200$ & $0.755000$ & $2{,}049$ & $0.000000079$ \\
+\textup{(4)} Good $\crnum/A$ (Zero-Zar $+$ Zero-Flag) & $> 1481/2000$ & $0.740500$ & $1{,}230$ & $0.000000346$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\smallskip\noindent\textbf{Dependencies and honest disclosure.}
+\begin{itemize}
+  \item Theorem~\ref{thm:main-quad}(1) depends on~\cite[Theorem~2]{SS26}; Theorem~\ref{thm:main-quad}(2) depends on ordinary Zarankiewicz's conjecture on $K_{n, 2n}$; Theorem~\ref{thm:main-quad}(3) uses the external flag-algebra bound $0.96936$ of Balogh et al.~\cite[Theorem~4]{BLS26} (via Lemma~\ref{lem:bip-inputs}(b)); Theorem~\ref{thm:main-quad}(4) uses zero Zarankiewicz and zero flag algebras (depending only on~\cite[Lemma~3.1 and Corollary~3.1]{SS26}).
+  \item Theorem~\ref{thm:main-phantom-gc} and Theorem~\ref{thm:main-f2} are unconditional (relying only on elementary probability, Hanani--Tutte parity, and exact $\F_2$ linear algebra).
+  \item This manuscript and its verification suite were developed with AI assistance and independently checked by an automated referee; \emph{no human mathematician has refereed this manuscript yet}. Independent human inspection of both the proofs and the exact rational verifier is warmly invited.
+\end{itemize}
+
+\begin{thebibliography}{9}
+
+\bibitem{BLS26}
+J.~Balogh, N.~Layman, B.~Lidick\'y, F.~Pfender, G.~Salazar, S.~Spiro, and J.~Volec,
+\emph{Crossing numbers of complete bipartite graphs},
+preprint, \texttt{arXiv:2610.25204v1} (2026).
+
+\bibitem{GHLPRY17}
+E.~Gethner, L.~Hogben, B.~Lidick\'y, F.~Pfender, A.~Ruiz, and M.~Young,
+\emph{On crossing numbers of complete tripartite and balanced complete multipartite graphs},
+J.\ Graph Theory \textbf{84} (2017), 552--565.
+
+\bibitem{Har71}
+H.~Harborth,
+\emph{\"Uber die Kreuzungszahl vollst\"andiger, $n$-geteilter Graphen},
+Math.\ Nachr.\ \textbf{48} (1971), 179--188.
+
+\bibitem{Kle70}
+D.~J.~Kleitman,
+\emph{The crossing number of $K_{5, n}$},
+J.\ Combin.\ Theory \textbf{9} (1970), 315--323.
+
+\bibitem{PT00}
+J.~Pach and G.~T\'oth,
+\emph{Which crossing number is it anyway?},
+J.\ Combin.\ Theory Ser.\ B \textbf{80} (2000), 225--246.
+
+\bibitem{SS26}
+M.~Schaefer and D.~\v{S}tefankovi\v{c},
+\emph{Crossing numbers of complete graphs: the independent odd crossing number},
+preprint, \texttt{arXiv:2611.21516v1} (2026).
+
+\bibitem{HarborthKnnnFlag}
+T.~Schulze,
+\emph{Flag-algebra lower bounds for Harborth's conjecture on $K_{n, n, n}$},
+\url{https://github.com/schulzee/harborth-knnn-flag} (2026).
+
+\bibitem{HarborthConjd}
+T.~Schulze,
+\emph{Unbalanced tournament detectors for Harborth's conjecture},
+\url{https://github.com/schulzee/harborth-conjd} (2026).
+
+\bibitem{Tut70}
+W.~T.~Tutte,
+\emph{Toward a theory of crossing numbers},
+J.\ Combin.\ Theory \textbf{8} (1970), 45--53.
+
+\end{thebibliography}
+
+\end{document}
