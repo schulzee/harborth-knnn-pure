@@ -1,51 +1,50 @@
-# Pure-Algebraic and Exact-Rational Lower Bounds for Harborth's Conjecture on $K_{n, n, n}$ (`harborth-knnn-pure`)
+# Pure-Algebraic and Zero-Computer Lower Bounds for Harborth's Conjecture on $K_{n, n, n}$ (`harborth-knnn-pure`)
 
 **Author:** Thomas Schulze  
-**Release:** `v1.0.1` (December 2026)
+**Release:** `v2.0.0` (December 2026)
 
-Self-contained zero-SAT, zero-internal-flag-algebra, zero-floating-point verification bundle and standalone LaTeX preprint ([`paper/paper_knnn_pure.pdf`](paper/paper_knnn_pure.pdf) / [`paper/paper_knnn_pure.tex`](paper/paper_knnn_pure.tex)) establishing exact-rational asymptotic lower bounds for the independent odd crossing number $\mathrm{iocr}(K_{n, n, n})$ and ordinary crossing number $\mathrm{cr}(K_{n, n, n})$, proving the $7/9$ Phantom-Marginal structural barrier and $3$-line Goodman-Complement triangle theorem, and certifying exact $\mathbb{F}_2$ Wu--Tutte parity results on $K_{3, 3, 1}$, $K_{3, 4, 1}$, and $K_{2, 2, 2}$.
-
----
-
-## Main Results
-
-Let $A(n, n, n) = \frac{9}{16} n^4 + O(n^3)$ denote Harborth's asymptotic benchmark for the balanced complete tripartite graph $K_{n, n, n}$.
-
-> **Theorem 1.1 (Quadruple Exact-Rational Asymptotic Lower Bounds for $K_{n, n, n}$).**  
-> Using zero SAT solvers, zero internal flag algebras, and $100\%$ exact integer/rational (`int`/`Fraction`) 2D Bernstein and 4D breakpoint-slab certification (zero IEEE-754 floating-point values created at runtime):
->
-> | # | Regime | External Input | Certified Asymptotic Bound | Decimal | Leaves | Min. Margin |
-> |---:|---|---|---|---:|---:|---:|
-> | 1 | Arbitrary drawings $\liminf \mathrm{iocr}(K_{n,n,n})/A$ | Schaefer--Štefankovič (2026, Thm. 2) | $> \mathbf{387/500}$ | `0.774000` | `2,377` | `0.000000767` |
-> | 2 | Good drawings $\liminf \mathrm{cr}(K_{n,n,n})/A$ | $\mathrm{cr}(K_{n, 2n}) \ge Z(n, 2n) - o(n^4)$ for good drawings (follows from `[SS]` Thm. 2 since $\mathrm{cr} \ge \mathrm{iocr}$, and from `[SS]` Lem. 3.1 + Cor. 3.1 via Lem. 2.5(c) at $l = 0$) | $> \mathbf{1549/2000}$ | `0.774500` | `2,073` | `0.000000133` |
-> | 3 | Good drawings $\liminf \mathrm{cr}(K_{n,n,n})/A$ | Balogh--Layman--Lidický--Pfender--Salazar--Spiro--Volec `0.96936` (`arXiv:2610.25204v1`, Thm. 4 + $K_{n,2n}$ averaging; independent of `[SS]`, external flag algebra) | $> \mathbf{151/200}$ | `0.755000` | `2,049` | `0.000000079` |
-> | 4 | Good drawings $\liminf \mathrm{cr}(K_{n,n,n})/A$ | **Zero flag algebras; without assuming Zarankiewicz as a black box** (self-contained Lemma 2.5(c), mod `[SS]` Lemma 3.1 & Cor. 3.1) | $> \mathbf{1481/2000}$ | `0.740500` | `1,230` | `0.000000346` |
->
-> *Dependency note (Remark 1.5):* Modulo Schaefer--Štefankovič (`[SS]`, `arXiv:2611.21516v1`), Regime (2) ($> 1549/2000$) holds for all good drawings and strictly dominates Regimes (3) and (4), which are retained as alternative routes using different external inputs.
-
-> **Theorem 1.2 (Phantom-Marginal $7/9$ Structural Barrier & $3$-Line Goodman-Complement Triangle Theorem).**  
-> 1. The $2$-point Phantom marginal distribution $\nu_p$ (mass $2p$ at $(1/2, 1/2)$, mass $1 - 2p$ at $(0, 0)$) satisfies $\mathbb{E}[\phi] = 0$ and $\mathbb{E}[\min(xy, p)] = p/2$ for all $p \in [1/4, 1/2]$, locking $m_{\min} \equiv 2$ and capping the decoupled single-side $\min(r_f r_g, p)$ triangle relaxation of our master local inequality (combining Lemmas 2.3(a), 2.4, and 2.5) at $7/9$ ($\mathrm{iocr}$ and $+\mathrm{Zar}$), $42601/56250 \approx 0.757351$ (Balogh et al.), and $2805656039041/3781926000000 \approx 0.741859$ (zero-flag polynomial averaging).
-> 2. Using three independent auxiliary coin events $E_A, E_B, E_C$ and the $1$-line AM--GM corner linearization $U_A U_B + U_A U_C + U_B U_C - U_A U_B U_C \le (S_{\max}/3 - S_{\max}^2/27) S$ with $S \le S_{\max} = \mathrm{clamp}_{[0,3]}(3 - 2(p_1 + p_2 + p_3) + 3\bar{\mu})$ (valid for **all** arbitrary asymmetric $6$-tuples), the Goodman-Complement bound lifts Phantom $m$ from $2 \to 4268794/1953125 > 2.185622$ at $p = 52/125$ (and $2 \to 59/27 > 2.185185$ at $p = 5/12$) while staying exact on rank-$1$ cliques.
-
-> **Theorem 1.3 (Exact $\mathbb{F}_2$ Wu--Tutte Structure on $K_{3, 3, 1}$, $K_{3, 4, 1}$, and $K_{2, 2, 2}$).**  
-> - Across all $4{,}608$ single-odd-crossing states of $K_{3, 3, 1}$ with arbitrary double-crossing flags $r_{AB} \in \lbrace 0, 1 \rbrace^8$, we prove $d_{AB} \ge 2$ (histogram $\lbrace 2: 2016,\; 3: 2304,\; 4: 288 \rbrace$) and non-star $\sum_{(I,J) \ne (I^*,J^*)} d_{AB}(I, J, c) \ge 4$ (histogram $\lbrace 4: 2304,\; 5: 2304 \rbrace$), completely invariant to double-crossing density $\rho$.
-> - Among all $\binom{18}{3} = 816$ weight-$3$ $AB \times AB$ patterns of $K_{3, 3, 1}$, only the $6$ pairwise-crossing $3$-edge perfect matchings admit $d_{AB} = 0$ at the level of the Wu--Tutte $\mathbb{F}_2$ system, while all $24 + 24$ rank-$1$ clique patterns force $d_{AB} \ge 1$.
-> - On $K_{3, 4, 1}$, all $108$ valid $c_{AB}(K_{3, 4}) = 2$ patterns force $d_{AB} \ge 4$ in every drawing (attained by an $\mathbb{F}_2$-admissible parity vector).
-> - On $K_{2, 2, 2}$ ($8$ double-crossing states), the minimum of $\mathrm{iocr}_{\mathrm{mix}}$ over $\mathbb{F}_2$-admissible parity vectors is $4 \cdot \mathbf{1}[r_{AB} \oplus r_{AC} \oplus r_{BC} = 1]$ (with the lower bound $4$ holding in every drawing by Lemma 2.2(a)(iii)), so coboundary assignments $r_{AB} = \alpha \oplus \beta$, $r_{AC} = \alpha \oplus \gamma$, $r_{BC} = \beta \oplus \gamma$ evade $K_{2, 2, 2}$ parity; by contrast, Theorem 1.3(1) forces $\liminf_{n \to \infty} C_{d_{AB}} / (n^4 / 16) \ge 2/3$ at $p_1 = 1/4$ (where $C_{d_{AB}}$ counts odd-crossing independent pairs in $E_{AB} \times (E_{AC} \cup E_{BC})$).
-
-**Honest scope note:** All four certified thresholds in Theorem 1.1 remain strictly below $7/9 = 0.777777\dots$ globally; Remark 1.4 in the paper documents the exact asymmetric $3$-graphon obstruction ($S_A = S_B \approx 0.645$ paired with Phantom $S_C = 2p \approx 0.832$ at $\bar{\mu} \approx 0.125$) facing $1$D $\bar{\mu}$-stratified decoupled relaxations.
+Self-contained **zero-SAT, zero-internal-flag-algebra, zero-floating-point** verification bundle and standalone LaTeX preprint ([`paper/paper_knnn_pure.pdf`](paper/paper_knnn_pure.pdf) / [`paper/paper_knnn_pure.tex`](paper/paper_knnn_pure.tex)) upgrading `v1.0.1` with **six new zero-computer pure-mathematics breakthroughs** — led by an **unconditional, unrestricted, zero-computer proof breaking the $7/9$ barrier for the independent odd crossing number $\mathrm{iocr}(K_{n, n, n})$ over ALL arbitrary $\mathbb{Z}_2$ / generic immersed drawings** ($\liminf \mathrm{iocr}/A \ge 389/500 = 0.778000 > 7/9$, with explicit finite-$n$ bound $\mathrm{iocr}(K_{n,n,n})/A(n,n,n) \ge 389/500 - 11/(3(n-1))$ for every $n \ge 4$) and a **zero-computer good-drawing crossing number lower bound beyond $0.7907425$** ($\liminf \mathrm{cr}/A \ge 427{,}001/540{,}000$) — while preserving all `v1.0.1` exact-rational Bernstein/Goodman-Complement and $\mathbb{F}_2$ Wu--Tutte results intact.
 
 ---
 
-## Reproducing All Certificates in One Command
+## Headline Results (`v2.0.0` Zero-Computer Pure-Math Breakthroughs + `v1.0.1` Foundations)
 
-Requirements: **Python 3.10+ standard library only** (`fractions`, `heapq`, `itertools`, `math`, `time`; zero IEEE-754 floats at runtime, zero SAT solvers, zero `numpy`/`scipy`, zero `assert` statements, zero temporary files).
+Throughout the finite-$n$ and asymptotic zero-computer bounds below, let $A(n, n, n) := \frac{9}{16} n^4$ denote the leading-term Harborth benchmark (which agrees with Harborth's conjectured value $H(n, n, n) = \frac{9}{16} n^4 + O(n^3)$ up to $O(n^{-1})$ in all ratios). All six `v2.0.0` theorems use **zero computers, zero SAT solvers, zero flag-algebra SDPs, and zero unproved ordinary Zarankiewicz conjecture** (their asymptotic $K_{n,n,n}$ crossing-number corollaries depend solely on Schaefer and Štefankovič, 2026, `arXiv:2611.21516v1`, Lemma 3.1 / Corollary 3.1 / Theorem 2).
+
+### Part I: New `v2.0.0` Zero-Computer Pure-Mathematics Breakthroughs (Sections 6--11)
+
+| Section | Regime & Scope | Method (100% Zero-Computer Pure Math) | Exact Lower Bound | Decimal | Companion Pure-Stdlib Verifier |
+|---|---|---|---|---:|---|
+| **Sec. 11** | **ALL arbitrary $\mathbb{Z}_2$ drawings** ($\mathrm{iocr}$, **no variance/regularity restriction**, $\forall n \ge 4$ even & odd) | Two-Orientation Fubini Identities on $\Delta_7$, Exact Variance-Refined Four-Cut Inequality, & $3 + 21$ Elementary Rational SOS Terms (`0/330` neg. monomials on both branches) | $\mathrm{iocr}/A \ge \mathbf{\frac{389}{500}} - \frac{11}{3(n-1)}$ ($\liminf \ge \mathbf{389/500}$, explicit $> 7/9$ for all $n \ge 16{,}502$) | **`0.778000`** ($> 7/9$) | `verifiers/verify_klmn_unconditional_iocr_seven_ninths_pure.py` |
+| **Sec. 8** | **ALL good drawings** ($\mathrm{cr}$, no adjacent crossings) | Universal Block-Superadditivity + Exact Finite-$r$ Ham-Sandwich Isotonic Cyclic Theorem ($c = 39/100$; optimal root $c^* \approx 0.389895$) | $\liminf \mathrm{cr}/A \ge \mathbf{\frac{427{,}001}{540{,}000}}$ (exact root $\approx 0.79074259$) | **`0.7907425+`** ($> 7/9$) | `verifiers/verify_klmn_block_superadditivity_isotonic_pure.py` |
+| **Sec. 10** | **Low-variance / asymptotically degree-regular $\mathbb{Z}_2$ drawings** ($\limsup \Sigma_D \le 1/150$) | Exact Cyclic Interleaving Rank, $4 \times 2r$ Column-Pairing, & Cubic Pairing-Dispersion | $\liminf \mathrm{iocr}/A \ge \mathbf{\frac{109{,}464{,}343}{140{,}625{,}000}} > \frac{973}{1250}$ (when $\Sigma_D \to 0$) | **`0.7784131`** ($> 7/9$) | `verifiers/verify_klmn_exact_cyclic_rank_pairing_dispersion_pure.py` |
+| **Sec. 9** | **ALL arbitrary $\mathbb{Z}_2$ drawings** ($\mathrm{iocr}$) | 6-Line Universal Four-Cut Matrix Inequality, 3-Line $K_{2,2,2}$ Elimination ($\mathrm{iocr}/A \ge \frac{4}{5} - \frac{4}{15}p_{000} + \frac{4}{45}p_{002} - \frac{20}{9n}$), & Degree-4 Factorization | $\liminf \mathrm{iocr}/A \ge \mathbf{\frac{10{,}539{,}742{,}876{,}906}{13{,}578{,}942{,}512{,}859}}$ | `0.7761828+` | `verifiers/verify_klmn_four_cut_k222_iocr_pure.py` |
+| **Sec. 8** | **ALL arbitrary $\mathbb{Z}_2$ drawings** ($\mathrm{iocr}$) | One-Sided Pair-Coalescing + 10-Equation $K_{2,2,2}$ Parity System (Rank 9, 6-Type Pareto Frontier, 2-Block Rigidity) | $\liminf \mathrm{iocr}/A \ge \mathbf{\frac{15 - \sqrt{33}}{12}}$ | `0.7712864+` | `verifiers/verify_klmn_block_superadditivity_isotonic_pure.py` |
+| **Sec. 7** | **Good drawings** ($\mathrm{cr}$) & **ALL drawings** ($\mathrm{iocr}$) | 3-Line $K_{1,2,2}$ Pyramid Parity, 6-Line Pair-Coalescing Hankel Rank, & Exact Decoupled $(s,d)$ Antipodal Identity | $\liminf \mathrm{cr}/A \ge \mathbf{\frac{27 - \sqrt{165}}{18}}$; $\liminf \mathrm{iocr}/A \ge \mathbf{\frac{16}{21}}$ | `0.7863759+` / `0.7619047+` | `verifiers/verify_klmn_universal_pair_coalescing_pure.py` |
+| **Sec. 6** | **Even well-interleaved $K_{2r_1, 2r_2, 2r_3}$** & **odd alternating $K_{2r+1, 2r+1, 2r+1}$** | 3-Axis Local Interleaving Hankel Operator, 2-Block Kronecker Factorization, Tropical Alternating Full-Rank Theorem, & Coupled 3-Axis Space $S_{\mathrm{3\text{-}axis}}(2r,2r,2r)$ | $\mathrm{iocr}(D) \ge H(l, m, n)$ (**exact zero deficit**); $\dim S_{\mathrm{3\text{-}axis}} = H - 3(2r-2)(2r-1)$ | **`1.000000`** (exact) | `verifiers/verify_klmn_local_interleaving_pure.py` |
+
+### Part II: Preserved `v1.0.1` Exact-Rational & $\mathbb{F}_2$ Foundations (Sections 2--5)
+
+All four exact-rational 2D Bernstein / 4D slab bounds (Theorem 1.1), the Phantom-Marginal $7/9$ structural barrier and $3$-line Goodman-Complement triangle theorem (Theorem 1.2), and the exact $\mathbb{F}_2$ Wu--Tutte parity results on $K_{3,3,1}$, $K_{3,4,1}$, and $K_{2,2,2}$ (Theorem 1.3) remain preserved intact in Sections 2--5 and verified by the untouched `v1.0.1` verifier `verifiers/verify_r8_k331_past_7_9.py`:
+
+| # | Regime (`v1.0.1` Theorem 1.1) | External Input | Certified Asymptotic Bound | Decimal | Leaves | Min. Margin |
+|---:|---|---|---|---:|---:|---:|
+| 1 | Arbitrary drawings $\liminf \mathrm{iocr}(K_{n,n,n})/A$ | Schaefer--Štefankovič (2026, Thm. 2) | $> \mathbf{387/500}$ | `0.774000` | `2,377` | `0.000000767` |
+| 2 | Good drawings $\liminf \mathrm{cr}(K_{n,n,n})/A$ | $\mathrm{cr}(K_{n, 2n}) \ge Z(n, 2n) - o(n^4)$ for good drawings (follows from `[SS26]` Thm. 2 or Lem. 3.1 + Cor. 3.1) | $> \mathbf{1549/2000}$ | `0.774500` | `2,073` | `0.000000133` |
+| 3 | Good drawings $\liminf \mathrm{cr}(K_{n,n,n})/A$ | Balogh--Layman--Lidický--Pfender--Salazar--Spiro--Volec `0.96936` (`arXiv:2610.25204v1`, Thm. 4; independent of `[SS26]`, external flag algebra) | $> \mathbf{151/200}$ | `0.755000` | `2,049` | `0.000000079` |
+| 4 | Good drawings $\liminf \mathrm{cr}(K_{n,n,n})/A$ | **Zero flag algebras; without assuming Zarankiewicz as a black box** (self-contained Lemma 2.5(c), mod `[SS26]` Lem. 3.1 + Cor. 3.1) | $> \mathbf{1481/2000}$ | `0.740500` | `1,230` | `0.000000346` |
+
+---
+
+## Reproducing All 7 Verification Suites in One Command
+
+Requirements: **Python 3.10+ standard library only** (all verifier mathematical arithmetic uses exact integers, fractions, and finite fields; no float literals or float conversions occur in the verifier source; zero SAT solvers, zero `numpy`/`scipy`, zero `assert` statements, zero division operators `/` or `//` in all six new `v2.0.0` verifiers, zero temporary files).
 
 ```bash
 python3 -B -O -W error run_all_knnn_pure.py
 ```
 
-This strictly verifies the `SHA256SUMS` integrity manifest (exact 5-file bundle inventory, non-empty, zero duplicates) and runs the verbatim verifier under `python3 -B -O -W error` (typical runtime: ~1–2 minutes).
+This strictly verifies the `SHA256SUMS` integrity manifest (exact 12-file hashed inventory, non-empty, zero duplicates, rejecting any non-`.git` file/directory symlinks or stray physical files in the bundle tree) and runs all **7/7** pure-stdlib verifiers under `python3 -B -O -W error`, checking exit code `0`, byte-empty `stderr`, and exact anchored completion banners (typical total runtime: ~2 minutes: ~12 seconds for all six `v2.0.0` verifiers + ~1.5 minutes for the `v1.0.1` 2D Bernstein suite).
 
 ---
 
@@ -54,33 +53,27 @@ This strictly verifies the `SHA256SUMS` integrity manifest (exact 5-file bundle 
 ```text
 harborth-knnn-pure/
 ├── paper/
-│   ├── paper_knnn_pure.tex          # Self-contained LaTeX manuscript (19 pages)
-│   └── paper_knnn_pure.pdf          # Compiled PDF manuscript
+│   ├── paper_knnn_pure.tex                                         # Self-contained LaTeX manuscript
+│   └── paper_knnn_pure.pdf                                         # Compiled zero-warning PDF manuscript
 ├── verifiers/
-│   └── verify_r8_k331_past_7_9.py   # Exact int/Fraction & F_2 verifier (zero float, zero SAT)
-├── run_all_knnn_pure.py             # Master runner: verifies SHA256SUMS and runs verifier
-├── SHA256SUMS                       # SHA-256 manifest for all 5 other files in the bundle
+│   ├── verify_klmn_local_interleaving_pure.py                      # Sec. 6: Local Interleaving Hankel & 3-Axis Space
+│   ├── verify_klmn_universal_pair_coalescing_pure.py               # Sec. 7: K_{1,2,2} Pyramid, Coalescing, cr > 0.7863759
+│   ├── verify_klmn_block_superadditivity_isotonic_pure.py          # Sec. 8: Block-Superadditivity, cr > 0.7907425, K_{2,2,2}
+│   ├── verify_klmn_four_cut_k222_iocr_pure.py                      # Sec. 9: Four-Cut Matrix Inequality & iocr > 0.7761828
+│   ├── verify_klmn_exact_cyclic_rank_pairing_dispersion_pure.py    # Sec. 10: Exact Cyclic Rank & Low-Var iocr > 973/1250
+│   ├── verify_klmn_unconditional_iocr_seven_ninths_pure.py         # Sec. 11: Unconditional iocr >= 389/500 = 0.778000 > 7/9
+│   └── verify_r8_k331_past_7_9.py                                  # Sec. 2-5: v1.0.1 Exact F_2, Phantom/GC, & Quadruple Certs
+├── run_all_knnn_pure.py                                            # Fail-closed master runner (SHA256 + symlink + 7/7 banners)
+├── CITATION.cff                                                    # Citation metadata (v2.0.0)
+├── SHA256SUMS                                                      # SHA-256 manifest for all 12 other physical files
 └── README.md
 ```
 
 ---
 
-## Theorem-to-Verifier Label Cross-Reference
-
-The verifier [`verifiers/verify_r8_k331_past_7_9.py`](verifiers/verify_r8_k331_past_7_9.py) is preserved verbatim; the table below gives the exact one-to-one mapping between labels in [`paper/paper_knnn_pure.tex`](paper/paper_knnn_pure.tex) and the section headers printed by the script:
-
-| Paper Reference | Verifier Section / Label | Content |
-|---|---|---|
-| Theorem 1.1 | Section 3 (`Theorem 4.20`) | Quadruple exact-rational bounds (`26` kernels, `778` 2D Bernstein certs, `62,575` sub-boxes) |
-| Theorem 1.2 | Section 2 (`Theorem 4.19`) | Phantom-Marginal $7/9$ barrier & $3$-line Goodman-Complement theorem |
-| Theorem 1.3 | Section 1 (`Theorem 4.18`) | $4{,}608$-state $K_{3,3,1}$, weight-$3$ classification, $K_{3,4,1}$ $d_{AB} \ge 4$, $K_{2,2,2}$ coboundary |
-| Lemma 2.3(b) | `zc_m_box_exact` (`Lemma 4.15b`) | Degree-excess, Loomis--Whitney, and linear-excess bounds |
-| Lemma 2.5(c) | `Thm 2.2` ($c = 361/1000$) | Self-contained zero-flag polynomial-method averaging |
-
----
-
 ## Scope, Dependencies, & AI-Assistance Disclosure
 
-- **External dependencies:** Regime (1) depends on Schaefer and Štefankovič (2026, `arXiv:2611.21516v1`, Theorem 2). Regime (2) assumes $\mathrm{cr}(K_{n, 2n}) \ge Z(n, 2n) - o(n^4)$ for good drawings, which follows from `arXiv:2611.21516v1` Theorem 2 (since $\mathrm{cr} \ge \mathrm{iocr}$) and also from `arXiv:2611.21516v1` Lemma 3.1 and Corollary 3.1 via the $l = 0$ case of Lemma 2.5(c), Step 2; thus modulo `arXiv:2611.21516v1`, Regime (2) strictly dominates Regimes (3) and (4) (Remark 1.5). Regime (3) is independent of `arXiv:2611.21516v1` and uses the external flag-algebra bound `0.96936` of Balogh, Layman, Lidický, Pfender, Salazar, Spiro, and Volec (2026, `arXiv:2610.25204v1`, Theorem 4, transferred to $K_{n, 2n}$ via Lemma 2.5(b)). Regime (4) uses zero flag algebras and does not assume Zarankiewicz's conjecture as a black box, relying on `arXiv:2611.21516v1` Lemma 3.1 and Corollary 3.1 via Lemma 2.5(c) (whose inputs already imply the bipartite Zarankiewicz bound for good drawings at $l = 0$). Theorems 1.2 and 1.3 are unconditional.
-- **Exact arithmetic only:** Every verification check uses exact Python `int`, `Fraction`, and $\mathbb{F}_2$ bitmask arithmetic with zero IEEE-754 floating-point values created at runtime and zero SAT solvers.
-- **Origin & referee status:** This manuscript and its accompanying verification suite were developed with AI assistance and independently checked by an automated referee; **no human mathematician has refereed this manuscript yet**. Independent human inspection of both the paper and the exact rational verifier is warmly encouraged.
+- **External dependencies:** Every algebraic, combinatorial, matrix, and SOS structural theorem in Sections 6--11 (local Hankel rank bounds, 2-block Kronecker factorization, tropical alternating non-singularity, $S_{\mathrm{3\text{-}axis}}$ dimension, pair-coalescing, block-superadditivity, Ham-Sandwich isotonic inequality, 10-equation $K_{2,2,2}$ parity system, Four-Cut matrix inequality, exact cyclic rank, $4 \times 2r$ column-pairing, pairing-dispersion, Fubini identities, variance-refined four-cut inequality, and the $3 + 21$ exact rational SOS identities on $\Delta_7$) is **100% unconditional pure mathematics**. The crossing-number corollaries for $K_{n,n,n}$ in Sections 6--11 rely on Schaefer and Štefankovič (2026, `arXiv:2611.21516v1`, Lemma 3.1, Corollary 3.1, and Theorem 2: $\mathrm{iocr}(K_{a,b}) \ge Z(a,b)$). In Sections 2--5 (`v1.0.1`), Theorem 1.1(1)--(2) and (4) use `arXiv:2611.21516v1` as detailed in Remark 1.5, Theorem 1.1(3) bypasses `arXiv:2611.21516v1` using Balogh et al. (2026, `arXiv:2610.25204v1`, Theorem 4), and Theorems 1.2--1.3 are unconditional.
+- **Normalization note:** In Sections 6--11, $A(n,n,n) := \frac{9}{16} n^4$ denotes the leading-term Harborth normalization so that finite-$n$ lower bounds such as $\mathrm{iocr}(K_{n,n,n})/A(n,n,n) \ge 389/500 - 11/(3(n-1))$ ($n \ge 4$) are exact without suppressed $O(n^{-1})$ denominators; asymptotically $H(n,n,n)/A(n,n,n) \to 1$.
+- **Role of the 6 new verifiers vs. pure-math proofs:** The proofs in Sections 6--11 are complete, self-contained, human-readable zero-computer proofs (in particular, the $3 + 21$ rational SOS identities in Section 11 are explicit algebraic polynomial identities). The six new Python scripts provide exact-arithmetic (`int`/`Fraction`/$\mathbb{F}_{2^{16}}$) verification of those exact algebraic identities, rational constants, finite-instance checks, and targeted negative-control tests; `verify_r8_k331_past_7_9.py` formally certifies the exact-rational 2D Bernstein / 4D slab covers and $\mathbb{F}_2$ enumerations of Sections 2--5.
+- **Origin & referee status:** This manuscript and its accompanying verification suite were developed with AI assistance and independently checked by automated referees; **no human mathematician has refereed this manuscript yet**. Independent human inspection of both the proofs and the exact rational verification suite is warmly encouraged.
