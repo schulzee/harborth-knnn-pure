@@ -1,5 +1,8 @@
 # Pure-Algebraic and Zero-Computer Lower Bounds for Harborth's Conjecture on $K_{n, n, n}$ (`harborth-knnn-pure`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24777722.svg)](https://doi.org/10.5281/zenodo.24777722)
+[![Latest Release](https://img.shields.io/github/v/release/schulzee/harborth-knnn-pure)](https://github.com/schulzee/harborth-knnn-pure/releases/latest)
+
 **Author:** Thomas Schulze  
 **Release:** `v2.0.0` (December 2026)
 
