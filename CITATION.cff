@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or verification bundle, please cite it as below."
+title: "Pure-Algebraic and Zero-Computer Lower Bounds for Harborth's Conjecture on K_{n,n,n}"
+version: "2.0.0"
+date-released: "2026-12-03"
+authors:
+  - family-names: "Schulze"
+    given-names: "Thomas"
+repository-code: "https://github.com/schulzee/harborth-knnn-pure"
+url: "https://github.com/schulzee/harborth-knnn-pure"
+keywords:
+  - crossing number
+  - independent odd crossing number
+  - Harborth conjecture
+  - complete tripartite graphs
+  - polynomial method
+  - sum of squares
+  - exact rational verification
