@@ -16,6 +16,17 @@
 \emergencystretch=3em
 \raggedbottom
 
+\makeatletter
+\def\@setabstracta{%
+  \ifvoid\abstractbox
+  \else
+    \skip@16\p@ \advance\skip@-\lastskip
+    \advance\skip@-\baselineskip \vskip\skip@
+    \unvbox\abstractbox
+  \fi
+}
+\makeatother
+
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -49,9 +60,10 @@
 \newcommand{\Pbox}{\mathcal{P}}
 
 \title[Pure-Algebraic and Zero-Computer Bounds for $K_{n,n,n}$]{%
-  Pure-Algebraic and Zero-Computer Lower Bounds for Harborth's Conjecture\\
-  on $K_{n,n,n}$: Breaking $7/9$ Unconditionally for $\iocr$,\\
-  Three-Axis Interleaving Hankel Bounds, and Exact-Rational Foundations%
+  Pure-Algebraic and Zero-Computer Lower Bounds for\\
+  Harborth's Conjecture on $K_{n,n,n}$: Breaking $7/9$\\
+  Unconditionally for $\iocr$, Three-Axis Interleaving\\
+  Hankel Bounds, and Exact-Rational Foundations%
 }
 
 \author{Thomas Schulze}
@@ -60,20 +72,22 @@
 \begin{document}
 
 \begin{abstract}
+\linespread{0.96}\selectfont
+\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}%
 Harborth's conjecture asserts that the crossing number $\crnum(K_{l, m, n})$ of the complete tripartite graph equals the Zarankiewicz--Harborth value $H(l, m, n)$, which in the balanced case $K_{n, n, n}$ satisfies $H(n, n, n) = A(n, n, n) + O(n^3)$ with leading-term benchmark $A(n, n, n) := \frac{9}{16} n^4$. While topological flag algebras yield numerical lower bounds for $\crnum(K_{n, n, n})$ in good drawings, proving strong lower bounds \emph{without} flag-algebra SDPs or SAT solvers---and in particular for the stronger \emph{independent odd crossing number} $\iocr(K_{n, n, n})$ over \emph{all} arbitrary generic immersed ($\Z_2$) drawings---requires pure topological-parity and algebraic tools.
 
 This paper (Version~2.0.0) unites two complementary bodies of work, accompanied by seven standalone pure-Python standard-library verification scripts (all verifier mathematical arithmetic uses exact integers, fractions, and finite fields; no float literals or float conversions occur in the verifier source; zero SAT solvers, zero internal flag algebras):
 
-\smallskip\noindent\textbf{Part I (Sections~\ref{sec:local-interleaving}--\ref{sec:unconditional-iocr} --- Zero-Computer Pure-Mathematics Breakthroughs, modulo~\cite{SS26}):}
+\vspace{2pt}\noindent\textbf{Part I (Sections~\ref{sec:local-interleaving}--\ref{sec:unconditional-iocr} --- Zero-Computer Pure-Mathematics Breakthroughs, modulo~\cite{SS26}):}
 Moving from the single-grid polynomial method to \emph{three independent vertex-part axes} over characteristic~$2$, we establish six self-contained zero-computer theorems (Theorem~\ref{thm:v2-overview}):
-\begin{enumerate}
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\setlength{\topsep}{1pt}\setlength{\parsep}{0pt}
   \item[\textup{(A)}] \emph{Unconditional, unrestricted break of the $7/9$ barrier for $\iocr$ (Section~\ref{sec:unconditional-iocr}):} For \emph{every} integer $n \ge 4$ (both even and odd) and \emph{all arbitrary generic immersed ($\Z_2$) drawings} (with no goodness, variance, or regularity restriction),
   \[
     \frac{\iocr(K_{n, n, n})}{A(n, n, n)} \;\ge\; \frac{389}{500} - \frac{11}{3(n - 1)},
     \qquad
     \liminf_{n \to \infty} \frac{\iocr(K_{n, n, n})}{A(n, n, n)} \;\ge\; \frac{389}{500} \;=\; 0.778000 \;>\; \frac{7}{9},
   \]
-  exceeding $7/9$ explicitly for every $n \ge 16{,}502$, proved via exact two-orientation Fubini identities on $\Delta_7$, an exact finite-$n$ variance-refined Four-Cut inequality, and a $3 + 21$-term elementary rational sum-of-squares certificate (`0/330` negative monomials on both symmetry branches).
+  exceeding $7/9$ explicitly for every $n \ge 16{,}502$, proved via exact two-orientation Fubini identities on $\Delta_7$, an exact finite-$n$ variance-refined Four-Cut inequality, and a $3 + 21$-term elementary rational sum-of-squares certificate (\texttt{0/330} negative monomials on both symmetry branches).
   \item[\textup{(B)}] \emph{Zero-computer good-drawing bound beyond $0.7907425$ (Section~\ref{sec:block-superadd}):} Using universal block-superadditivity of bivariate Hankel rank and an exact finite-$r$ Ham-Sandwich isotonic cyclic theorem (zero $O(r^{-1})$ error, asymptotically sharp for every slope $c \in [0, 1]$),
   \[
     \liminf_{n \to \infty} \frac{\crnum(K_{n, n, n})}{A(n, n, n)} \;\ge\; \frac{427{,}001}{540{,}000} \;>\; 0.7907425 \;>\; \frac{7}{9}
@@ -83,14 +97,20 @@ Moving from the single-grid polynomial method to \emph{three independent vertex-
   \item[\textup{(D)}] \emph{Universal local interleaving Hankel bounds, exact zero-deficit Harborth theorems, and the coupled $3$-axis space (Sections~\ref{sec:local-interleaving}--\ref{sec:four-cut}):} Exact zero-deficit $\iocr(D) \ge H(l, m, n)$ for all even well-interleaved and odd alternating drawings, the universally isotropic space $S_{\mathrm{3}\!-\!\mathrm{axis}}(2r, 2r, 2r)$ of exact dimension $H(2r, 2r, 2r) - 3(2r - 2)(2r - 1)$, $K_{1, 2, 2}$ pyramid parity, the $10$-equation $K_{2, 2, 2}$ parity system (rank~$9$, exact $6$-type frontier, $2$-block rigidity), the $6$-line Universal Four-Cut Matrix Inequality, and the intermediate zero-computer bounds $\liminf \iocr/A \ge 16/21$, $(15 - \sqrt{33})/12$, and $10{,}539{,}742{,}876{,}906/13{,}578{,}942{,}512{,}859 > 0.7761828$, plus $\liminf \crnum/A \ge (27 - \sqrt{165})/18 > 0.7863759$.
 \end{enumerate}
 
-\smallskip\noindent\textbf{Part II (Sections~\ref{sec:foundations}--\ref{sec:thm11} --- Exact-Rational and $\F_2$ Foundations, preserved from v1.0.1):}
+\vspace{2pt}\noindent\textbf{Part II (Sections~\ref{sec:foundations}--\ref{sec:thm11} --- Exact-Rational and $\F_2$ Foundations, preserved from v1.0.1):}
 We retain the complete quadruple exact-rational 2D Bernstein and 4D breakpoint-slab bounds (Theorem~\ref{thm:main-quad}: $\iocr/A > 387/500$, $\crnum/A > 1549/2000$ with Zarankiewicz, $> 151/200$ via Balogh et al.~\cite{BLS26} bypassing~\cite{SS26}, and $> 1481/2000$ with zero flag algebras and no Zarankiewicz black box), the Phantom-Marginal $7/9$ structural barrier and $3$-line Goodman-Complement triangle theorem (Theorem~\ref{thm:main-phantom-gc}), and the exact $\F_2$ Wu--Tutte parity classifications on $K_{3, 3, 1}$, $K_{3, 4, 1}$, and $K_{2, 2, 2}$ (Theorem~\ref{thm:main-f2}).
 \end{abstract}
 
 \maketitle
 
+\newpage
 \noindent\textbf{Origin and review status.}
 This manuscript and its accompanying verification bundle were developed with AI assistance and independently checked by an automated referee; \emph{no human mathematician has refereed this manuscript yet}. All computational certificates are cleanly isolated from the pure-mathematics lemmas and are reproduced in full by a single pure-Python standard-library command (Section~\ref{sec:repro}).
+
+\medskip
+\setcounter{tocdepth}{2}
+{\small\tableofcontents}
+\newpage
 
 %=============================================================================
 \section{Introduction and Main Results}
@@ -236,7 +256,28 @@ relabeling $(A, B, C)$ without loss of generality so that $0 \le p_1 \le p_2 \le
   \qquad
   m_{\iocr, n} := 2\,\E_{I \in \mathcal{A},\, J \in \mathcal{B},\, K \in \mathcal{C}}\bigl[\iocr_{\mathrm{mix}}(I, J, K)\bigr],
 \]
-where $\iocr_{\mathrm{mix}}(I, J, K)$ is the number of odd-crossing mixed edge pairs in the induced $K_{2, 2, 2}$ on $I \cup J \cup K$.
+where $\iocr_{\mathrm{mix}}(I, J, K)$ is the number of odd-crossing mixed edge pairs in the induced $K_{2, 2, 2}$ on $I \cup J \cup K$. Table~\ref{tab:notation} summarizes the recurring symbols used across Parts~I and~II.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Quick reference to recurring notation.}
+\label{tab:notation}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{10.8cm}@{}}
+\toprule
+Symbol & Definition / Meaning \\
+\midrule
+$Z(m,n)$, $H(l,m,n)$, $A(n,n,n)$ & Zarankiewicz value, Harborth value, leading balanced benchmark $\frac{9}{16}n^4$ \\
+$C_{\mathrm{bip}}$, $C_{\mathrm{mix}}$ & Same-bipartite and cross-bipartite independent odd crossing counts \\
+$\mathcal{A},\mathcal{B},\mathcal{C}$ & Pair sets $\binom{A}{2},\binom{B}{2},\binom{C}{2}$ with uniform probability measure \\
+$f,g,h$; $p_1\le p_2\le p_3$; $\rho$ & Single-crossing indicators on $K_{2,2}$ pairs, their means, and double-crossing mass \\
+$b_{\iocr,n}$, $m_{\iocr,n}$ & Normalized bipartite density $4(p_1+p_2+p_3)+8\rho$ and mixed density $2\E[\iocr_{\mathrm{mix}}]$ \\
+$R_D$, $\mathcal{H}_a^{(1)}(M^{(a)})$, $\rho_a(D)$ & $\F_2$ crossing pairing, local interleaving Hankel operator, and its rank (Sec.~\ref{sec:local-interleaving}) \\
+$S_{\mathrm{3}\!-\!\mathrm{axis}}$, $\Sigma_D(D_n)$ & Universally isotropic $3$-axis space (Sec.~\ref{sec:local-interleaving}) and dispersion parameter (Sec.~\ref{sec:cyclic-dispersion}) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{lemma}[Exact Asymptotic Counting and $O(n^{-1})$ Error]
 \label{lem:counting}
