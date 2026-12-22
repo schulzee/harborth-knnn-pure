@@ -8,6 +8,14 @@
 
 Self-contained **zero-SAT, zero-internal-flag-algebra, zero-floating-point** verification bundle and standalone LaTeX preprint ([`paper/paper_knnn_pure.pdf`](paper/paper_knnn_pure.pdf) / [`paper/paper_knnn_pure.tex`](paper/paper_knnn_pure.tex)) upgrading `v1.0.1` with **six new zero-computer pure-mathematics breakthroughs** — led by an **unconditional, unrestricted, zero-computer proof breaking the $7/9$ barrier for the independent odd crossing number $\mathrm{iocr}(K_{n, n, n})$ over ALL arbitrary $\mathbb{Z}_2$ / generic immersed drawings** ($\liminf \mathrm{iocr}/A \ge 389/500 = 0.778000 > 7/9$, with explicit finite-$n$ bound $\mathrm{iocr}(K_{n,n,n})/A(n,n,n) \ge 389/500 - 11/(3(n-1))$ for every $n \ge 4$) and a **zero-computer good-drawing crossing number lower bound beyond $0.7907425$** ($\liminf \mathrm{cr}/A \ge 427{,}001/540{,}000$) — while preserving all `v1.0.1` exact-rational Bernstein/Goodman-Complement and $\mathbb{F}_2$ Wu--Tutte results intact.
 
+> [!NOTE]
+> **Subsequent Program Updates (2026-12-22):** The archived `v2.0.0` PDF, verifier bundle, and Zenodo record (`10.5281/zenodo.24777722`) remain unchanged. Subsequent `[2-ref]` zero-flag-algebra-SDP follow-ups (where `[2-ref]` denotes independent automated AI referee audits, strictly distinct from independent human peer review, which remains pending) substantially strengthen these bounds:
+> - **Computer-free, zero-Zarankiewicz-input good-drawing $\mathrm{cr}$ / $\overline{\mathrm{cr}}$ (not $\mathrm{iocr}$):** balanced $\mathrm{cr}(K_{2r_0,2r_0,2r_0}) > 0.92796835\,H - O(r_0^3)$ and zero-error finite $\mathrm{cr}(K_{2r_0,2r_0,2r_0}) > 0.9163129\,H$ for every $r_0 \ge 2$.
+> - **Exact-rational computer-certified good-drawing $\mathrm{cr}$ / $\overline{\mathrm{cr}}$ (zero flag-algebra SDP; conditional on open even–even Zarankiewicz `(EZ)` and stated manifest):** balanced $\liminf \mathrm{cr}/H > 0.93428980$ and uniform all-aspect-ratio & all-8-parity $\liminf \mathrm{cr}/H > 0.934051208133489438$ (with zero-error finite all-even bound).
+> - **Exact-rational computer-certified arbitrary-drawing $\mathrm{iocr}$ (zero flag-algebra SDP, no goodness assumption):** zero-Zarankiewicz uniform all-aspect-ratio & all-8-parity $\liminf \mathrm{iocr}/H \ge 0.929741$, and balanced $\liminf \mathrm{iocr}/H > 0.93004265$ (uniform all-aspect $\liminf \mathrm{iocr}/H \ge 0.930038$) conditional on external unpublished `(CP)` (explicitly noting that `(CP)` over all $3 \le q \le s \le p$ with uniform $O((q+s+p)^3)$ error logically implies asymptotic $\mathrm{iocr}$ Zarankiewicz and exact `(EZ)` via twin-cloning).
+>
+> See the [Research Program Hub](https://github.com/schulzee/harborth-research) for current status.
+
 ---
 
 ## Headline Results (`v2.0.0` Zero-Computer Pure-Math Breakthroughs + `v1.0.1` Foundations)
